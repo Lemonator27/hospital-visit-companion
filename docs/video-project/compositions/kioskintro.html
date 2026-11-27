@@ -1,0 +1,22 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #0b1420; }
+    .plate { position: absolute; inset: 0; }
+    .kb { position: absolute; inset: -40px; background: url('assets/elderly.jpg') center/cover no-repeat; opacity: 0; }
+    .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,20,32,.28) 0%, rgba(6,20,32,0) 45%, rgba(6,20,32,.66) 100%); }
+  </style>
+  <div id="root" data-composition-id="kioskintro" data-width="1920" data-height="1080">
+    <div class="plate clip" data-start="0" data-duration="3.4" data-track-index="0">
+      <div class="kb" id="kioskintro-kb"></div>
+    </div>
+    <div class="scrim"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#kioskintro-kb", { opacity: 0, scale: 1.06, x: 14 },
+      { opacity: 1, scale: 1.14, x: -8, duration: 3.3, ease: "none" }, 0.05);
+    tl.fromTo("#kioskintro-kb", { opacity: 1, filter: "blur(0px)" },
+      { opacity: 0, filter: "blur(10px)", duration: 0.38, ease: "power2.in" }, 2.95);
+    window.__timelines["kioskintro"] = tl;
+  </script>
+</template>

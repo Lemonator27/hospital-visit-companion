@@ -1,0 +1,41 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: Inter, sans-serif; }
+    .bg { position: absolute; inset: 0; background: linear-gradient(135deg, #08607d 0%, #0b7fa3 48%, #12a3a3 100%); }
+    .wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 42px; }
+    .mark { position: relative; width: 150px; height: 150px; border-radius: 38px; background: #ffffff; display: grid; place-items: center; overflow: hidden; }
+    .cross { font-size: 86px; font-weight: 800; color: #ffffff; position: relative; z-index: 2; }
+    .rise { position: absolute; inset: 0; background: #08607d; clip-path: inset(100% 0 0 0); z-index: 3; }
+    .cross2 { position: absolute; font-size: 86px; font-weight: 800; color: #ffffff; z-index: 4; }
+    .words { opacity: 0; }
+    .w1 { font-size: 84px; font-weight: 900; color: #ffffff; letter-spacing: -0.02em; }
+    .w2 { font-family: 'Noto Sans TC', sans-serif; font-size: 40px; font-weight: 700; color: #dff1fa; margin-top: 8px; }
+    .word { display: inline-block; opacity: 0; }
+    .dip { position: absolute; inset: 0; background: #05131d; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="title" data-width="1920" data-height="1080">
+    <div class="bg"></div>
+    <div class="wrap">
+      <div class="mark" id="title-mark"><span class="cross">✚</span><div class="rise" id="title-rise"></div></div>
+      <div class="words" id="title-words">
+        <div class="w1"><span class="word" id="title-w0">Hospital</span> <span class="word" id="title-w1">Visit</span> <span class="word" id="title-w2">Companion</span></div>
+        <div class="w2" id="title-zh">醫院就診好幫手</div>
+      </div>
+    </div>
+    <div class="dip" id="title-dip"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#title-rise", { clipPath: "inset(100% 0 0 0)" },
+      { clipPath: "inset(0% 0 0 0)", duration: 0.5, ease: "power2.inOut" }, 0.35);
+    tl.fromTo("#title-words", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 0.85);
+    for (let i = 0; i < 3; i++) {
+      tl.fromTo("#title-w" + i, { opacity: 0, filter: "blur(6px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 0.85 + i * 0.067);
+    }
+    tl.fromTo("#title-zh", { opacity: 0, y: 10 },
+      { opacity: 1, y: 0, duration: 0.2, ease: "power4.out" }, 1.55);
+    tl.fromTo("#title-dip", { opacity: 0 }, { opacity: 0.45, duration: 0.12, ease: "power1.in" }, 3.66);
+    window.__timelines["title"] = tl;
+  </script>
+</template>

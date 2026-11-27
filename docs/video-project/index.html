@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[{"id": "title", "type": "string", "label": "Title", "default": "Hospital Visit Companion"}, {"id": "claim", "type": "string", "label": "Claim", "default": "One journey · every device · every patient"}, {"id": "claimzh", "type": "string", "label": "Claim (zh)", "default": "一次就診 · 每種設備 · 每位病人"}, {"id": "cta", "type": "string", "label": "Call to action", "default": "Try it live → lemonator27.github.io/hospital-visit-companion"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/fonts/tc.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0b1420; }
+      .footage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: contain; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="88.6"
+      data-width="1920"
+      data-height="1080"
+    >
+<video id="v-home" class="clip footage" data-start="15.2" data-duration="7.8" data-media-start="1.2" data-track-index="0" src="assets/raw.mp4" muted playsinline style="z-index:2"></video>
+<video id="v-form" class="clip footage" data-start="23" data-duration="6.1" data-media-start="9" data-track-index="0" src="assets/raw.mp4" muted playsinline style="z-index:3"></video>
+<video id="v-verify" class="clip footage" data-start="29.1" data-duration="6" data-media-start="15.1" data-track-index="0" src="assets/raw.mp4" muted playsinline style="z-index:4"></video>
+<video id="v-queue" class="clip footage" data-start="35.1" data-duration="6.5" data-media-start="21.1" data-track-index="0" src="assets/raw.mp4" muted playsinline style="z-index:5"></video>
+<video id="v-tv" class="clip footage" data-start="41.6" data-duration="6.6" data-media-start="27.6" data-track-index="0" src="assets/raw.mp4" muted playsinline style="z-index:6"></video>
+<video id="v-route" class="clip footage" data-start="48.2" data-duration="7.1" data-media-start="35.4" data-track-index="0" src="assets/raw.mp4" muted playsinline style="z-index:7"></video>
+<video id="v-body" class="clip footage" data-start="55.3" data-duration="4.9" data-media-start="42.5" data-track-index="0" src="assets/raw.mp4" muted playsinline style="z-index:8"></video>
+<video id="v-asst" class="clip footage" data-start="60.2" data-duration="5.4" data-media-start="47.4" data-track-index="0" src="assets/raw.mp4" muted playsinline style="z-index:9"></video>
+<video id="v-bill" class="clip footage" data-start="65.6" data-duration="5.9" data-media-start="52.8" data-track-index="0" src="assets/raw.mp4" muted playsinline style="z-index:10"></video>
+<video id="v-summary" class="clip footage" data-start="71.5" data-duration="5" data-media-start="58.7" data-track-index="0" src="assets/raw.mp4" muted playsinline style="z-index:11"></video>
+<video id="v-kiosk" class="clip footage" data-start="79.7" data-duration="3.7" data-media-start="66.1" data-track-index="0" src="assets/raw.mp4" muted playsinline style="z-index:12"></video>
+<div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="7.3" data-track-index="1"></div>
+<div id="problem" data-composition-id="problem" data-composition-src="compositions/problem.html" data-start="7.3" data-duration="4.0" data-track-index="1"></div>
+<div id="title" data-composition-id="title" data-composition-src="compositions/title.html" data-start="11.3" data-duration="3.9" data-track-index="1"></div>
+<div id="kioskintro" data-composition-id="kioskintro" data-composition-src="compositions/kioskintro.html" data-start="76.5" data-duration="3.4" data-track-index="1"></div>
+<div id="endcard" data-composition-id="endcard" data-composition-src="compositions/endcard.html" data-start="83.4" data-duration="5.2" data-track-index="1" data-variable-values='{"title":"Hospital Visit Companion","claim":"One journey · every device · every patient","claimzh":"一次就診 · 每種設備 · 每位病人","cta":"Try it live → lemonator27.github.io/hospital-visit-companion"}'></div>
+<div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="88.6" data-track-kind="captions" data-track-index="2" style="z-index:50"></div>
+
+<audio id="a-n01" class="clip" data-start="0.5" data-duration="6.4" data-track-index="3" data-volume="1" src="assets/n01.wav"></audio>
+<audio id="a-n02" class="clip" data-start="7.6" data-duration="3.1" data-track-index="3" data-volume="1" src="assets/n02.wav"></audio>
+<audio id="a-n03" class="clip" data-start="11.6" data-duration="2.9" data-track-index="3" data-volume="1" src="assets/n03.wav"></audio>
+<audio id="a-n04" class="clip" data-start="15.6" data-duration="6.6" data-track-index="3" data-volume="1" src="assets/n04.wav"></audio>
+<audio id="a-n05" class="clip" data-start="23.35" data-duration="5.3" data-track-index="3" data-volume="1" src="assets/n05.wav"></audio>
+<audio id="a-n06" class="clip" data-start="29.4" data-duration="5.3" data-track-index="3" data-volume="1" src="assets/n06.wav"></audio>
+<audio id="a-n07" class="clip" data-start="35.4" data-duration="5.8" data-track-index="3" data-volume="1" src="assets/n07.wav"></audio>
+<audio id="a-n08" class="clip" data-start="41.95" data-duration="5.7" data-track-index="3" data-volume="1" src="assets/n08.wav"></audio>
+<audio id="a-n09" class="clip" data-start="48.6" data-duration="6.1" data-track-index="3" data-volume="1" src="assets/n09.wav"></audio>
+<audio id="a-n10" class="clip" data-start="55.65" data-duration="3.9" data-track-index="3" data-volume="1" src="assets/n10.wav"></audio>
+<audio id="a-n11" class="clip" data-start="60.55" data-duration="4.5" data-track-index="3" data-volume="1" src="assets/n11.wav"></audio>
+<audio id="a-n12" class="clip" data-start="65.9" data-duration="5" data-track-index="3" data-volume="1" src="assets/n12.wav"></audio>
+<audio id="a-n13" class="clip" data-start="71.8" data-duration="4.1" data-track-index="3" data-volume="1" src="assets/n13.wav"></audio>
+<audio id="a-n14" class="clip" data-start="76.9" data-duration="6" data-track-index="3" data-volume="1" src="assets/n14.wav"></audio>
+<audio id="a-n15" class="clip" data-start="84" data-duration="3.3" data-track-index="3" data-volume="1" src="assets/n15.wav"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

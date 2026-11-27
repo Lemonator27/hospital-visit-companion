@@ -1,0 +1,192 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: Inter, sans-serif; }
+    .cap { position: absolute; left: 0; right: 0; bottom: 96px; display: flex; justify-content: center; }
+    .pill { background: rgba(10,31,45,.88); border: 1px solid rgba(159,195,218,.28); border-radius: 22px;
+            padding: 17px 36px 15px; text-align: center; max-width: 1480px; }
+    .en { font-size: 43px; font-weight: 800; color: #ffffff; letter-spacing: -0.01em; line-height: 1.12; opacity: 0; }
+    .zh { font-family: 'Noto Sans TC', sans-serif; font-size: 26px; font-weight: 700; color: #bfd9e8; margin-top: 7px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
+    <div class="cap clip" id="cap-c01" data-start="0.2" data-duration="3.4">
+      <div class="pill"><div class="en" id="cap-c01-en">It's Alex's first hospital visit in Taiwan</div><div class="zh" id="cap-c01-zh">亞歷的第一次台灣醫院就診</div></div>
+    </div>
+    <div class="cap clip" id="cap-c02" data-start="3.7" data-duration="3.2">
+      <div class="pill"><div class="en" id="cap-c02-en">— and every sign is in a language he can't read.</div><div class="zh" id="cap-c02-zh">每個招牌，都是他看不懂的語言。</div></div>
+    </div>
+    <div class="cap clip" id="cap-c03" data-start="15.6" data-duration="3.4">
+      <div class="pill"><div class="en" id="cap-c03-en">Before leaving home: the appointment and the entrance</div><div class="zh" id="cap-c03-zh">出發前：門診時間與正確入口</div></div>
+    </div>
+    <div class="cap clip" id="cap-c04" data-start="19.1" data-duration="3.6">
+      <div class="pill"><div class="en" id="cap-c04-en">…and what to bring — in English or Traditional Chinese.</div><div class="zh" id="cap-c04-zh">攜帶物品清單，雙語顯示</div></div>
+    </div>
+    <div class="cap clip" id="cap-c05" data-start="23.4" data-duration="5.4">
+      <div class="pill"><div class="en" id="cap-c05-en">One QR code — the check-in form in his language.</div><div class="zh" id="cap-c05-zh">一個 QR code，報到表單已是他的語言</div></div>
+    </div>
+    <div class="cap clip" id="cap-c06" data-start="29.5" data-duration="5.3">
+      <div class="pill"><div class="en" id="cap-c06-en">Staff verify while he waits — no queue at the counter.</div><div class="zh" id="cap-c06-zh">人員核對證件時，他坐著等就好</div></div>
+    </div>
+    <div class="cap clip" id="cap-c07" data-start="35.5" data-duration="3.2">
+      <div class="pill"><div class="en" id="cap-c07-en">His number. Now serving. How many ahead.</div><div class="zh" id="cap-c07-zh">他的號碼 · 目前叫號 · 前方人數</div></div>
+    </div>
+    <div class="cap clip" id="cap-c08" data-start="38.8" data-duration="2.6">
+      <div class="pill"><div class="en" id="cap-c08-en">A voice call when his turn is close.</div><div class="zh" id="cap-c08-zh">接近叫號時，語音提醒</div></div>
+    </div>
+    <div class="cap clip" id="cap-c09" data-start="42" data-duration="5.8">
+      <div class="pill"><div class="en" id="cap-c09-en">No phone? The waiting-room TV — in both languages.</div><div class="zh" id="cap-c09-zh">沒有手機？候診電視雙語顯示</div></div>
+    </div>
+    <div class="cap clip" id="cap-c10" data-start="48.6" data-duration="4">
+      <div class="pill"><div class="en" id="cap-c10-en">Exactly where to go, what to bring, and the way there.</div><div class="zh" id="cap-c10-zh">去哪裡、帶什麼、怎麼走</div></div>
+    </div>
+    <div class="cap clip" id="cap-c11" data-start="52.7" data-duration="2.5">
+      <div class="pill"><div class="en" id="cap-c11-en">One tap: the step-free route.</div><div class="zh" id="cap-c11-zh">一鍵切換：無障礙路線</div></div>
+    </div>
+    <div class="cap clip" id="cap-c12" data-start="55.7" data-duration="3.9">
+      <div class="pill"><div class="en" id="cap-c12-en">One tap says what words can't.</div><div class="zh" id="cap-c12-zh">一指點選，勝過千言萬語</div></div>
+    </div>
+    <div class="cap clip" id="cap-c13" data-start="60.6" data-duration="4.5">
+      <div class="pill"><div class="en" id="cap-c13-en">Instant answers from the AI visit assistant.</div><div class="zh" id="cap-c13-zh">AI 就診小幫手，即時解答</div></div>
+    </div>
+    <div class="cap clip" id="cap-c14" data-start="66" data-duration="5">
+      <div class="pill"><div class="en" id="cap-c14-en">Every fee explained — international cards, too.</div><div class="zh" id="cap-c14-zh">帳單透明，國際支付也有專櫃</div></div>
+    </div>
+    <div class="cap clip" id="cap-c15" data-start="71.9" data-duration="4.1">
+      <div class="pill"><div class="en" id="cap-c15-en">The visit ends with instructions he can understand.</div><div class="zh" id="cap-c15-zh">結束時，拿到看得懂的摘要</div></div>
+    </div>
+    <div class="cap clip" id="cap-c16" data-start="77.3" data-duration="5.7">
+      <div class="pill"><div class="en" id="cap-c16-en">The hospital's own kiosk — for patients who arrive alone.</div><div class="zh" id="cap-c16-zh">醫院自己的報到機，獨自前來也能完成</div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cap-c01-en", { opacity: 0, filter: "blur(8px)", y: 12 },
+      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.2, ease: "power3.out" }, 0.25);
+    tl.fromTo("#cap-c01-zh", { opacity: 0, y: 8 },
+      { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, 0.4);
+    tl.fromTo("#cap-c01-en", { opacity: 1, filter: "blur(0px)", y: 0 },
+      { opacity: 0, filter: "blur(6px)", y: -8, duration: 0.13, ease: "power2.in" }, 3.45);
+    tl.fromTo("#cap-c01-zh", { opacity: 1, y: 0 },
+      { opacity: 0, y: -6, duration: 0.13, ease: "power2.in" }, 3.47);
+    tl.fromTo("#cap-c02-en", { opacity: 0, filter: "blur(8px)", y: 12 },
+      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.2, ease: "power3.out" }, 3.75);
+    tl.fromTo("#cap-c02-zh", { opacity: 0, y: 8 },
+      { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, 3.9);
+    tl.fromTo("#cap-c02-en", { opacity: 1, filter: "blur(0px)", y: 0 },
+      { opacity: 0, filter: "blur(6px)", y: -8, duration: 0.13, ease: "power2.in" }, 6.75);
+    tl.fromTo("#cap-c02-zh", { opacity: 1, y: 0 },
+      { opacity: 0, y: -6, duration: 0.13, ease: "power2.in" }, 6.77);
+    tl.fromTo("#cap-c03-en", { opacity: 0, filter: "blur(8px)", y: 12 },
+      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.2, ease: "power3.out" }, 15.65);
+    tl.fromTo("#cap-c03-zh", { opacity: 0, y: 8 },
+      { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, 15.8);
+    tl.fromTo("#cap-c03-en", { opacity: 1, filter: "blur(0px)", y: 0 },
+      { opacity: 0, filter: "blur(6px)", y: -8, duration: 0.13, ease: "power2.in" }, 18.85);
+    tl.fromTo("#cap-c03-zh", { opacity: 1, y: 0 },
+      { opacity: 0, y: -6, duration: 0.13, ease: "power2.in" }, 18.87);
+    tl.fromTo("#cap-c04-en", { opacity: 0, filter: "blur(8px)", y: 12 },
+      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.2, ease: "power3.out" }, 19.15);
+    tl.fromTo("#cap-c04-zh", { opacity: 0, y: 8 },
+      { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, 19.3);
+    tl.fromTo("#cap-c04-en", { opacity: 1, filter: "blur(0px)", y: 0 },
+      { opacity: 0, filter: "blur(6px)", y: -8, duration: 0.13, ease: "power2.in" }, 22.55);
+    tl.fromTo("#cap-c04-zh", { opacity: 1, y: 0 },
+      { opacity: 0, y: -6, duration: 0.13, ease: "power2.in" }, 22.57);
+    tl.fromTo("#cap-c05-en", { opacity: 0, filter: "blur(8px)", y: 12 },
+      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.2, ease: "power3.out" }, 23.45);
+    tl.fromTo("#cap-c05-zh", { opacity: 0, y: 8 },
+      { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, 23.6);
+    tl.fromTo("#cap-c05-en", { opacity: 1, filter: "blur(0px)", y: 0 },
+      { opacity: 0, filter: "blur(6px)", y: -8, duration: 0.13, ease: "power2.in" }, 28.65);
+    tl.fromTo("#cap-c05-zh", { opacity: 1, y: 0 },
+      { opacity: 0, y: -6, duration: 0.13, ease: "power2.in" }, 28.67);
+    tl.fromTo("#cap-c06-en", { opacity: 0, filter: "blur(8px)", y: 12 },
+      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.2, ease: "power3.out" }, 29.55);
+    tl.fromTo("#cap-c06-zh", { opacity: 0, y: 8 },
+      { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, 29.7);
+    tl.fromTo("#cap-c06-en", { opacity: 1, filter: "blur(0px)", y: 0 },
+      { opacity: 0, filter: "blur(6px)", y: -8, duration: 0.13, ease: "power2.in" }, 34.65);
+    tl.fromTo("#cap-c06-zh", { opacity: 1, y: 0 },
+      { opacity: 0, y: -6, duration: 0.13, ease: "power2.in" }, 34.67);
+    tl.fromTo("#cap-c07-en", { opacity: 0, filter: "blur(8px)", y: 12 },
+      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.2, ease: "power3.out" }, 35.55);
+    tl.fromTo("#cap-c07-zh", { opacity: 0, y: 8 },
+      { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, 35.7);
+    tl.fromTo("#cap-c07-en", { opacity: 1, filter: "blur(0px)", y: 0 },
+      { opacity: 0, filter: "blur(6px)", y: -8, duration: 0.13, ease: "power2.in" }, 38.55);
+    tl.fromTo("#cap-c07-zh", { opacity: 1, y: 0 },
+      { opacity: 0, y: -6, duration: 0.13, ease: "power2.in" }, 38.57);
+    tl.fromTo("#cap-c08-en", { opacity: 0, filter: "blur(8px)", y: 12 },
+      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.2, ease: "power3.out" }, 38.85);
+    tl.fromTo("#cap-c08-zh", { opacity: 0, y: 8 },
+      { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, 39);
+    tl.fromTo("#cap-c08-en", { opacity: 1, filter: "blur(0px)", y: 0 },
+      { opacity: 0, filter: "blur(6px)", y: -8, duration: 0.13, ease: "power2.in" }, 41.25);
+    tl.fromTo("#cap-c08-zh", { opacity: 1, y: 0 },
+      { opacity: 0, y: -6, duration: 0.13, ease: "power2.in" }, 41.27);
+    tl.fromTo("#cap-c09-en", { opacity: 0, filter: "blur(8px)", y: 12 },
+      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.2, ease: "power3.out" }, 42.05);
+    tl.fromTo("#cap-c09-zh", { opacity: 0, y: 8 },
+      { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, 42.2);
+    tl.fromTo("#cap-c09-en", { opacity: 1, filter: "blur(0px)", y: 0 },
+      { opacity: 0, filter: "blur(6px)", y: -8, duration: 0.13, ease: "power2.in" }, 47.65);
+    tl.fromTo("#cap-c09-zh", { opacity: 1, y: 0 },
+      { opacity: 0, y: -6, duration: 0.13, ease: "power2.in" }, 47.67);
+    tl.fromTo("#cap-c10-en", { opacity: 0, filter: "blur(8px)", y: 12 },
+      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.2, ease: "power3.out" }, 48.65);
+    tl.fromTo("#cap-c10-zh", { opacity: 0, y: 8 },
+      { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, 48.8);
+    tl.fromTo("#cap-c10-en", { opacity: 1, filter: "blur(0px)", y: 0 },
+      { opacity: 0, filter: "blur(6px)", y: -8, duration: 0.13, ease: "power2.in" }, 52.45);
+    tl.fromTo("#cap-c10-zh", { opacity: 1, y: 0 },
+      { opacity: 0, y: -6, duration: 0.13, ease: "power2.in" }, 52.47);
+    tl.fromTo("#cap-c11-en", { opacity: 0, filter: "blur(8px)", y: 12 },
+      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.2, ease: "power3.out" }, 52.75);
+    tl.fromTo("#cap-c11-zh", { opacity: 0, y: 8 },
+      { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, 52.9);
+    tl.fromTo("#cap-c11-en", { opacity: 1, filter: "blur(0px)", y: 0 },
+      { opacity: 0, filter: "blur(6px)", y: -8, duration: 0.13, ease: "power2.in" }, 55.05);
+    tl.fromTo("#cap-c11-zh", { opacity: 1, y: 0 },
+      { opacity: 0, y: -6, duration: 0.13, ease: "power2.in" }, 55.07);
+    tl.fromTo("#cap-c12-en", { opacity: 0, filter: "blur(8px)", y: 12 },
+      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.2, ease: "power3.out" }, 55.75);
+    tl.fromTo("#cap-c12-zh", { opacity: 0, y: 8 },
+      { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, 55.9);
+    tl.fromTo("#cap-c12-en", { opacity: 1, filter: "blur(0px)", y: 0 },
+      { opacity: 0, filter: "blur(6px)", y: -8, duration: 0.13, ease: "power2.in" }, 59.45);
+    tl.fromTo("#cap-c12-zh", { opacity: 1, y: 0 },
+      { opacity: 0, y: -6, duration: 0.13, ease: "power2.in" }, 59.47);
+    tl.fromTo("#cap-c13-en", { opacity: 0, filter: "blur(8px)", y: 12 },
+      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.2, ease: "power3.out" }, 60.65);
+    tl.fromTo("#cap-c13-zh", { opacity: 0, y: 8 },
+      { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, 60.8);
+    tl.fromTo("#cap-c13-en", { opacity: 1, filter: "blur(0px)", y: 0 },
+      { opacity: 0, filter: "blur(6px)", y: -8, duration: 0.13, ease: "power2.in" }, 64.95);
+    tl.fromTo("#cap-c13-zh", { opacity: 1, y: 0 },
+      { opacity: 0, y: -6, duration: 0.13, ease: "power2.in" }, 64.97);
+    tl.fromTo("#cap-c14-en", { opacity: 0, filter: "blur(8px)", y: 12 },
+      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.2, ease: "power3.out" }, 66.05);
+    tl.fromTo("#cap-c14-zh", { opacity: 0, y: 8 },
+      { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, 66.2);
+    tl.fromTo("#cap-c14-en", { opacity: 1, filter: "blur(0px)", y: 0 },
+      { opacity: 0, filter: "blur(6px)", y: -8, duration: 0.13, ease: "power2.in" }, 70.85);
+    tl.fromTo("#cap-c14-zh", { opacity: 1, y: 0 },
+      { opacity: 0, y: -6, duration: 0.13, ease: "power2.in" }, 70.87);
+    tl.fromTo("#cap-c15-en", { opacity: 0, filter: "blur(8px)", y: 12 },
+      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.2, ease: "power3.out" }, 71.95);
+    tl.fromTo("#cap-c15-zh", { opacity: 0, y: 8 },
+      { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, 72.1);
+    tl.fromTo("#cap-c15-en", { opacity: 1, filter: "blur(0px)", y: 0 },
+      { opacity: 0, filter: "blur(6px)", y: -8, duration: 0.13, ease: "power2.in" }, 75.85);
+    tl.fromTo("#cap-c15-zh", { opacity: 1, y: 0 },
+      { opacity: 0, y: -6, duration: 0.13, ease: "power2.in" }, 75.87);
+    tl.fromTo("#cap-c16-en", { opacity: 0, filter: "blur(8px)", y: 12 },
+      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.2, ease: "power3.out" }, 77.35);
+    tl.fromTo("#cap-c16-zh", { opacity: 0, y: 8 },
+      { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, 77.5);
+    tl.fromTo("#cap-c16-en", { opacity: 1, filter: "blur(0px)", y: 0 },
+      { opacity: 0, filter: "blur(6px)", y: -8, duration: 0.13, ease: "power2.in" }, 82.85);
+    tl.fromTo("#cap-c16-zh", { opacity: 1, y: 0 },
+      { opacity: 0, y: -6, duration: 0.13, ease: "power2.in" }, 82.87);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

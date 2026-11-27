@@ -1,0 +1,42 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: Inter, sans-serif; }
+    .bg { position: absolute; inset: 0; background: linear-gradient(160deg, #0a1520 0%, #10293a 60%, #123a4d 100%); }
+    .q { position: absolute; left: 0; right: 0; }
+    .q:nth-of-type(2) { top: 300px; } .q:nth-of-type(3) { top: 520px; } .q:nth-of-type(4) { top: 740px; }
+    .q-in { text-align: left; margin-left: 240px; opacity: 0; }
+    .q-en { font-size: 68px; font-weight: 900; color: #f2f8fb; letter-spacing: -0.02em; }
+    .q-zh { font-family: 'Noto Sans TC', sans-serif; font-size: 34px; font-weight: 700; color: #9fc3da; margin-top: 6px; }
+    .dip { position: absolute; inset: 0; background: #05080c; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="problem" data-width="1920" data-height="1080">
+    <div class="bg"></div>
+    <div class="q clip" data-start="0.25" data-duration="3.75" data-track-index="0">
+      <div class="q-in" id="problem-q0"><div class="q-en">Where do I go?</div><div class="q-zh">我該去哪裡？</div></div>
+    </div>
+    <div class="q clip" data-start="1.2" data-duration="2.8" data-track-index="0">
+      <div class="q-in" id="problem-q1"><div class="q-en">What do I bring?</div><div class="q-zh">我該帶什麼？</div></div>
+    </div>
+    <div class="q clip" data-start="2.15" data-duration="1.85" data-track-index="0">
+      <div class="q-in" id="problem-q2"><div class="q-en">What just happened?</div><div class="q-zh">剛剛是什麼狀況？</div></div>
+    </div>
+    <div class="dip" id="problem-dip"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#problem-q0", { opacity: 0, filter: "blur(10px)", y: 18 },
+      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.22, ease: "power4.out" }, 0.25);
+    tl.fromTo("#problem-q0", { opacity: 1, filter: "blur(0px)", y: 0 },
+      { opacity: 0, filter: "blur(8px)", y: -12, duration: 0.16, ease: "power2.in" }, 3.52);
+    tl.fromTo("#problem-q1", { opacity: 0, filter: "blur(10px)", y: 18 },
+      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.22, ease: "power4.out" }, 1.2);
+    tl.fromTo("#problem-q1", { opacity: 1, filter: "blur(0px)", y: 0 },
+      { opacity: 0, filter: "blur(8px)", y: -12, duration: 0.16, ease: "power2.in" }, 3.52);
+    tl.fromTo("#problem-q2", { opacity: 0, filter: "blur(10px)", y: 18 },
+      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.22, ease: "power4.out" }, 2.15);
+    tl.fromTo("#problem-q2", { opacity: 1, filter: "blur(0px)", y: 0 },
+      { opacity: 0, filter: "blur(8px)", y: -12, duration: 0.16, ease: "power2.in" }, 3.52);
+    tl.fromTo("#problem-dip", { opacity: 0 }, { opacity: 0.45, duration: 0.12, ease: "power1.in" }, 3.80);
+    window.__timelines["problem"] = tl;
+  </script>
+</template>

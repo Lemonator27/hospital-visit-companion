@@ -1,0 +1,25 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #0b1420; }
+    .plate { position: absolute; inset: 0; }
+    .kb { position: absolute; inset: -40px; background-size: cover; background-position: center; opacity: 0; }
+    .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,20,32,.30) 0%, rgba(6,20,32,0) 42%, rgba(6,20,32,.62) 100%); }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div class="plate clip" data-start="0" data-duration="7.3" data-track-index="0">
+      <div class="kb" id="hook-kb1" style="background-image:url('assets/corridor.jpg')"></div>
+    </div>
+    <div class="plate clip" data-start="3.9" data-duration="3.4" data-track-index="1">
+      <div class="kb" id="hook-kb2" style="background-image:url('assets/care.jpg')"></div>
+    </div>
+    <div class="scrim"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hook-kb1", { opacity: 0, scale: 1.0, x: 0 },
+      { opacity: 1, scale: 1.10, x: -26, duration: 6.9, ease: "none" }, 0.25);
+    tl.fromTo("#hook-kb2", { opacity: 0, scale: 1.08, x: 18 },
+      { opacity: 1, scale: 1.16, x: -12, duration: 3.2, ease: "none" }, 4.0);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>
