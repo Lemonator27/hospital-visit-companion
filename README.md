@@ -6,9 +6,10 @@ reminder to medication pickup — with non-smartphone alternatives at every step
 
 **🔗 Live demo:** <https://lemonator27.github.io/hospital-visit-companion/>
 
-**🎬 Demo video:** [`demo-video.mp4`](demo-video.mp4) — a 2½-minute narrated
-walkthrough of the full journey (screen-captured from the real app, narrated
-locally with Kokoro TTS on GPU).
+**🎬 Demo video:** [`demo-video.mp4`](demo-video.mp4) — a ~90-second story cut
+("Meet Alex — first hospital visit in Taiwan…") narrated with local neural TTS
+on GPU, screen-captured at full motion from the real app. Production pipeline:
+[`docs/video-scripts/`](docs/video-scripts/).
 
 Built for the ergonomics term project. See [`FEATURES.md`](FEATURES.md) for the
 feature plan this prototype implements.
