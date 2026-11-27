@@ -22,8 +22,8 @@ const T = {
   'home.bring':     ['Bring with you', '請攜帶'],
   'home.start':     ['Start check-in', '開始報到'],
   'home.view':      ['View my progress', '查看就診進度'],
-  'home.nophone':   ['No smartphone? Use the printed appointment slip, or ask the information desk for a paper checklist.',
-                     '沒有智慧型手機？可使用紙本掛號單，或至服務台索取紙本檢查表。'],
+  'home.nophone':   ['No smartphone? Use the lobby check-in kiosk or follow the waiting-room TV — the information desk can also assist.',
+                     '沒有智慧型手機？可使用大廳報到機（Kiosk），或留意候診電視——服務台人員也可協助。'],
 
   'map.title':      ['Directions', '路線指引'],
   'map.standard':   ['Standard route', '一般路線'],

@@ -32,9 +32,14 @@ cd prototype && python3 -m http.server 8080
    queue advancing, billing, medication ready…).
 3. Along the way, try:
    - **EN / 繁中** toggle and **A+** (larger text) in the top bar
+   - **🖥️ Kiosk chip** — switches the whole app into hospital-tablet mode: a
+     welcome screen ("Start check-in 開始報到"), oversized touch buttons, and a
+     permanent **🧑‍⚕️ call-for-assistance** button — the device returns itself
+     to the welcome screen when the patient taps **Finish**
    - **Next-action card → Show directions / ♿ Step-free route** — animated
      routes on two schematic floor plans
-   - **📺 Waiting-room TV view** — what patients *without* a smartphone see
+   - **📺 Waiting-room TV view** — what patients *without* a smartphone see;
+     the display cycles EN ↔ 繁中 every 5 s like real hospital signage
    - **💬 Visit assistant** (bottom-left) — rule-based chat, LLM-ready
    - **Print summary** on the final screen
 4. **↺ Reset demo** to start over.
@@ -45,12 +50,12 @@ cd prototype && python3 -m http.server 8080
 | :-- | :-- |
 | 1 · Before the visit | Bilingual appointment card (hospital, dept, date, entrance) + document checklist + QR code |
 | 2 · Check-in & registration | QR-entry 3-step form (details → visit info → review) with examples, dropdowns, edit buttons; status pills *Form submitted → Under review → Checked in*; "Help me check in" assisted option |
-| 3 · Waiting & queue | Hospital-style queue board (your number / now serving / ahead / estimate), approaching-notification, **voice call announcement** (speech synthesis), waiting-room **TV display** alternative |
+| 3 · Waiting & queue | Hospital-style queue board (your number / now serving / ahead / estimate), approaching-notification, **voice call announcement** (speech synthesis), and the **waiting-room TV display** alternative that cycles EN ↔ 繁中 |
 | 4 · Finding the next destination | Live 7-stage tracker; **next-action card** with destination, floor, what to bring; animated floor-plan routes with **standard / step-free** toggle and landmark steps matching physical signage |
 | 5 · Communicating & requesting help | Tappable **body diagram** + symptom sentence builder with a full-screen "Show to staff" card; **medical-certificate checklist** with signature/fee/stamp steps; AI assistant |
 | 6 · Payment & pharmacy | Itemized bill, where/how to pay, kiosk steps, **international payment guidance (Counter 5)**, pharmacy-ready alert with directions |
 | 7 · After the visit | "Visit complete" confirmation, **printable summary** (diagnosis, medication schedule, follow-up), star feedback |
-| Accessibility | Bilingual throughout, A+ text mode, voice announcements, step-free routes, TV/paper alternatives noted on every screen |
+| Accessibility | **Two non-smartphone device modes: 🖥️ Kiosk mode** (hospital tablet/touchscreen — welcome screen, big touch targets, call-for-assistance, self-resetting) **and 📺 TV display** (bilingual cycling queue signage); plus bilingual throughout, A+ text mode, voice announcements, step-free routes |
 
 ## Project structure
 

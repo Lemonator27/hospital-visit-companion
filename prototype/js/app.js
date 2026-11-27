@@ -31,6 +31,13 @@ let FORM = {
 };
 let SOUND = true;
 let NOTIFY = false;
+let KIOSK = false;
+try { KIOSK = localStorage.getItem('hvc-kiosk') === '1'; } catch (e) {}
+
+/* TV overlay language cycling (real signage alternates EN / 繁中) */
+let TVLANG = LANG;
+let TV_TIMER = null;
+const LT = (o) => (TVLANG === 'zh' ? o.zh : o.en);
 
 /* ---------- toasts / speech / notifications ---------- */
 function toast(html, ms) {
@@ -68,11 +75,12 @@ function showScreen(id) {
 
 function render() {
   applyI18n();
-  const map = { home: renderHome, form: renderForm, track: renderTrack, map: renderMap, comm: renderComm, pay: renderPay, done: renderDone };
+  const map = { home: renderHome, form: renderForm, track: renderTrack, map: renderMap, comm: renderComm, pay: renderPay, done: renderDone, kiosk: renderKiosk };
   (map[S.screen] || renderHome)();
   renderDemo();
   if (!$('#tv-overlay').hidden) fillTv();
   $('#btn-lang').textContent = LANG === 'en' ? '繁中' : 'EN';
+  $('#btn-kiosk').textContent = KIOSK ? '🖥️ ' + L({ en: 'Exit kiosk', zh: '退出機台' }) : '🖥️ ' + L({ en: 'Kiosk', zh: '機台' });
 }
 
 /* ---------- HOME ---------- */
@@ -104,6 +112,23 @@ function renderHome() {
     { en: 'Referral letter (if you have one)', zh: '轉診單（如有）' },
     { en: 'Cash or a Taiwan bank card for fees', zh: '現金或本國金融卡（繳費用）' },
   ].map((i) => `<li><span class="tick">✓</span>${L(i)}</li>`).join('');
+}
+
+/* ---------- KIOSK WELCOME (hospital tablet / touchscreen at the entrance) ---------- */
+function renderKiosk() {
+  $('#screen-kiosk').innerHTML = `
+    <div class="card kiosk-welcome">
+      <div class="kiosk-logo">✚</div>
+      <h1>${L(CONFIG.appt.hospital)}</h1>
+      <p class="kiosk-sub">${L({ en: 'Check in for your visit without a phone. This kiosk is bilingual and touch-friendly — every button is large, and you can call a staff member at any time.',
+        zh: '不需手機即可完成報到。本機台提供雙語服務、大按鈕設計，並可隨時請人員協助。' })}</p>
+      <button class="btn primary jumbo" data-action="kiosk-start">${L({ en: 'Start check-in', zh: '開始報到' })} · ${LANG === 'en' ? '開始報到' : 'Start check-in'}</button>
+      <div class="row center-row">
+        <button class="btn ghost slim" data-action="kiosk-queue">📺 ${L({ en: 'View the queue', zh: '查看候診叫號' })}</button>
+        <button class="btn ghost slim" data-action="assisted">🧑‍⚕️ ${L({ en: 'I need help', zh: '我需要協助' })}</button>
+      </div>
+      <p class="hint">${L({ en: 'Prefer a person? The information desk is behind you, to the left.', zh: '想找真人服務？服務台在您後方左側。' })}</p>
+    </div>`;
 }
 
 /* ---------- CHECK-IN FORM ---------- */
@@ -322,7 +347,8 @@ function queuePanel() {
       <button class="btn ghost slim ${NOTIFY ? '' : 'off'}" data-action="notify">${L({ en: '🔔 Notify me', zh: '🔔 通知我' })}</button>
       <button class="btn ghost slim" data-action="tv-open">📺 ${L({ en: 'Waiting-room TV view', zh: '候診電視畫面' })}</button>
     </div>
-    <p class="hint">${L({ en: 'No phone? The same numbers show on the waiting-room TV and are called aloud.', zh: '沒有手機？同樣的號碼會顯示在候診電視上，並以語音叫號。' })}</p>
+    <p class="hint">${L({ en: 'No phone? The same numbers show on the waiting-room TV, are called aloud, and appear on the lobby kiosk.',
+      zh: '沒有手機？候診電視會顯示同樣號碼並語音叫號，大廳報到機也可查詢。' })}</p>
   </div>`;
 }
 
@@ -334,7 +360,14 @@ function renderTrack() {
       <div class="tl-sub">${esc(stageSub(st.id))}</div></div></div>`;
   }).join('');
 
-  const na = nextAction();
+  let naHTML;
+  if (!S.formSubmitted) {
+    naHTML = `<div class="na calm"><div class="na-title">${L({ en: 'You have not checked in yet', zh: '您尚未報到' })}</div>
+      <p class="na-sub">${L({ en: 'Tap below to check in — or use the lobby kiosk or the information desk.', zh: '請點下方按鈕報到——也可使用大廳報到機，或請服務台人員協助。' })}</p>
+      <div class="row"><button class="btn primary" data-action="start">${L({ en: 'Start check-in', zh: '開始報到' })}</button></div></div>`;
+  } else {
+    naHTML = naCard(nextAction());
+  }
   const quick = `
     <button class="btn ghost slim" data-action="nav-comm">💬 ${L({ en: 'Communication aid', zh: '溝通輔助' })}</button>
     <button class="btn ghost slim" data-action="nav-comm">📄 ${L({ en: 'Medical certificate', zh: '診斷證明書' })}</button>`;
@@ -347,7 +380,7 @@ function renderTrack() {
     </div>
     <div class="card">
       <div class="card-head"><h2>${L({ en: 'Next action', zh: '下一步' })}</h2></div>
-      ${naCard(na)}
+      ${naHTML}
     </div>
     ${S.verified && !S.consultationDone ? queuePanel() : ''}
     <div class="row wrap quick">${quick}</div>`;
@@ -461,6 +494,7 @@ function renderDone() {
       <div class="row center-row">
         <button class="btn primary" data-action="print">🖨️ ${L({ en: 'Print summary', zh: '列印就診摘要' })}</button>
         <button class="btn ghost" data-action="nav-home">${L({ en: 'Home', zh: '首頁' })}</button>
+        ${KIOSK ? `<button class="btn ghost" data-action="kiosk-finish">🖥️ ${L({ en: 'Finish', zh: '結束' })}</button>` : ''}
       </div>
     </div>
 
@@ -493,13 +527,15 @@ function fillTv() {
   const n = (s) => 'A0' + (s < 10 ? '0' + s : s);
   const cur = S.queue.called ? 28 : S.queue.current;
   $('#tv-now').textContent = n(cur);
-  $('#tv-dest').textContent = S.queue.called
-    ? L({ en: 'Room 205 · General Medicine', zh: '205 診間 · 內科' })
-    : L({ en: 'Room 205 · General Medicine', zh: '205 診間 · 內科' });
+  $('#tv-dest').textContent = LT({ en: 'Room 205 · General Medicine', zh: '205 診間 · 內科' });
+  $('#tv-nextlab').textContent = LT({ en: 'Next numbers', zh: '下一位號碼' });
   $('#tv-nexts').innerHTML = [1, 2, 3].map((i) => `<span>${n(cur + i)}</span>`).join('');
   $('#tv-mine').innerHTML = cur >= 28
-    ? `<b>A028</b> ${L({ en: '— called. Please go to Room 205.', zh: '——已叫號，請前往 205 診間。' })}`
-    : `<b>A028</b> ${L({ en: '— you are number', zh: '——您是第' })} ${28 - cur} ${L({ en: 'in line', zh: '位' })}`;
+    ? `<b>A028</b> ${LT({ en: '— called. Please go to Room 205.', zh: '——已叫號，請前往 205 診間。' })}`
+    : LT({
+        en: `A028 — ${28 - cur} ${28 - cur === 1 ? 'person' : 'people'} ahead of you.`,
+        zh: `A028 ——前方還有 ${28 - cur} 位。`,
+      });
 }
 
 /* ---------- QUEUE EVENTS ---------- */
@@ -684,7 +720,21 @@ document.addEventListener('click', (e) => {
     case 'start': showScreen('form'); break;
     case 'show-qr': buildQr(); $('#qr-overlay').hidden = false; break;
     case 'qr-close': $('#qr-overlay').hidden = true; break;
-    case 'nav-home': showScreen('home'); break;
+    case 'nav-home': showScreen(KIOSK ? 'kiosk' : 'home'); break;
+    case 'kiosk':
+      KIOSK = !KIOSK;
+      try { KIOSK ? localStorage.setItem('hvc-kiosk', '1') : localStorage.removeItem('hvc-kiosk'); } catch (err) {}
+      document.documentElement.classList.toggle('kiosk', KIOSK);
+      S = FRESH();
+      showScreen(KIOSK ? 'kiosk' : 'home');
+      break;
+    case 'kiosk-start': showScreen('form'); break;
+    case 'kiosk-queue': showScreen('track'); break;
+    case 'kiosk-finish':
+      S = FRESH();
+      showScreen('kiosk');
+      toast('🙏 ' + L({ en: 'Thank you! The kiosk is ready for the next patient.', zh: '謝謝您！機台已回到歡迎畫面。' }));
+      break;
     case 'nav-track': showScreen('track'); break;
     case 'nav-done': showScreen('done'); break;
     case 'form-next': S.formStep = Math.min(3, S.formStep + 1); renderForm(); break;
@@ -719,8 +769,18 @@ document.addEventListener('click', (e) => {
     case 'print': window.print(); break;
     case 'fb-star': S.fb = +b.dataset.n || 0; renderDone(); break;
     case 'fb-send': S.fbSent = true; renderDone(); toast('💛 ' + L({ en: 'Thank you for your feedback!', zh: '謝謝您的回饋！' })); break;
-    case 'tv-open': fillTv(); $('#tv-overlay').hidden = false; break;
-    case 'tv-close': $('#tv-overlay').hidden = true; break;
+    case 'tv-open':
+      TVLANG = LANG;
+      fillTv();
+      $('#tv-overlay').hidden = false;
+      clearInterval(TV_TIMER);
+      TV_TIMER = setInterval(() => { TVLANG = TVLANG === 'zh' ? 'en' : 'zh'; fillTv(); }, 5000);
+      break;
+    case 'tv-close':
+      $('#tv-overlay').hidden = true;
+      clearInterval(TV_TIMER);
+      TV_TIMER = null;
+      break;
     case 'sound':
       SOUND = !SOUND;
       if (SOUND) speak(L({ en: 'Voice calls are on.', zh: '語音叫號已開啟。' }));
@@ -794,9 +854,10 @@ document.addEventListener('change', (e) => {
   try {
     if (localStorage.getItem('hvc-big') === '1') document.documentElement.classList.add('big');
   } catch (e) {}
+  if (KIOSK) document.documentElement.classList.add('kiosk');
   document.documentElement.lang = LANG === 'zh' ? 'zh-TW' : 'en';
   renderAsstQuick();
-  render();
+  showScreen(KIOSK ? 'kiosk' : 'home');
 })();
 
 /* Smoke-test hook: open with #smoke to run the whole journey instantly (headless testing). */
@@ -805,5 +866,6 @@ if (location.hash === '#smoke') {
   S.mapDest = 'consult'; S.mapMode = 'free'; renderMap();
   S.comm.region = 'abdomen'; renderComm();
   renderPay();
+  renderKiosk();
   showScreen('done');
 }

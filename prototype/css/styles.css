@@ -433,6 +433,36 @@ textarea { margin-bottom: 12px; resize: vertical; }
 .demo-step:disabled { opacity: .38; cursor: not-allowed; }
 #demo-body .btn.wide { margin-top: 4px; }
 
+/* ---------- kiosk mode (hospital tablet / touchscreen) ---------- */
+html.kiosk { font-size: 23px; }
+html.kiosk .btn { padding: 15px 30px; }
+html.kiosk .chip { padding: 8px 18px; font-size: .95rem; }
+html.kiosk .screen { max-width: 900px; }
+html.kiosk .tl-ico { width: 44px; height: 44px; font-size: 21px; }
+html.kiosk .bd-region { stroke-width: 2.5; }
+html.kiosk .floorplan { border-radius: 14px; }
+
+.kiosk-welcome { text-align: center; padding: 38px 26px 30px; }
+.kiosk-logo { font-size: 52px; color: var(--primary); line-height: 1; }
+.kiosk-welcome h1 { font-size: 1.55rem; margin: 10px 0 0; }
+.kiosk-sub { color: var(--muted); margin: 10px auto 26px; max-width: 34em; }
+.jumbo { font-size: 1.28rem; padding: 22px 36px; width: 100%; max-width: 520px; margin: 0 auto; display: flex; }
+.kiosk-welcome .row { justify-content: center; }
+
+#kiosk-help {
+  display: none;
+  position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 72;
+  background: #fff; border: 2.5px solid var(--primary); color: var(--primary-deep);
+  border-radius: 999px; padding: 11px 24px; font-weight: 700; cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+  align-items: center; gap: 8px;
+}
+#kiosk-help span { font-size: .82rem; }
+html.kiosk #kiosk-help { display: inline-flex; }
+html.kiosk #asst-fab { display: none; }
+
+.tv-nextlab { color: #9fc3da; letter-spacing: .18em; text-transform: uppercase; font-size: .85rem; margin-top: 26px; }
+
 /* ---------- responsive ---------- */
 @media (max-width: 560px) {
   .hero-img { height: 110px; }

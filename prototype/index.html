@@ -15,6 +15,7 @@
     <span class="brand-t" data-i18n="app.title">Hospital Visit Companion</span>
   </button>
   <div class="topbar-actions">
+    <button id="btn-kiosk" class="chip" data-action="kiosk">🖥️ Kiosk</button>
     <button id="btn-lang" class="chip" data-action="lang">繁中</button>
     <button id="btn-bigtext" class="chip" data-action="big" aria-label="Larger text">A+</button>
     <button class="chip chip-demo" data-action="demo-open" data-i18n="demo.toggle">Demo</button>
@@ -206,7 +207,13 @@
   <!-- ============ DONE (JS-rendered) ============ -->
   <section id="screen-done" class="screen" hidden></section>
 
+  <!-- ============ KIOSK WELCOME (JS-rendered) ============ -->
+  <section id="screen-kiosk" class="screen" hidden></section>
+
 </main>
+
+<!-- ============ KIOSK: call-for-assistance (visible only in kiosk mode) ============ -->
+<button id="kiosk-help" data-action="assisted">🧑‍⚕️<span>請人員協助</span><span>Call for assistance</span></button>
 
 <!-- ============ FLOATING: ASSISTANT ============ -->
 <button id="asst-fab" class="fab" data-action="asst-open" aria-label="Ask the assistant">💬</button>
@@ -265,6 +272,7 @@
       <span id="tv-now" class="tv-num">A021</span>
     </div>
     <div id="tv-dest" class="tv-dest"></div>
+    <div id="tv-nextlab" class="tv-nextlab"></div>
     <div id="tv-nexts" class="tv-nexts"></div>
     <div id="tv-mine" class="tv-mine"></div>
   </div>
