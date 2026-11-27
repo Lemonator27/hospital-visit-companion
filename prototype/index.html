@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hospital Visit Companion · 醫院就診好幫手</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230b7fa3'/><path d='M42 20h16v22h22v16H58v22H42V58H20V42h22z' fill='white'/></svg>">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <button class="brand" data-action="nav-home" aria-label="Home">
+    <span class="logo" aria-hidden="true">✚</span>
+    <span class="brand-t" data-i18n="app.title">Hospital Visit Companion</span>
+  </button>
+  <div class="topbar-actions">
+    <button id="btn-lang" class="chip" data-action="lang">繁中</button>
+    <button id="btn-bigtext" class="chip" data-action="big" aria-label="Larger text">A+</button>
+    <button class="chip chip-demo" data-action="demo-open" data-i18n="demo.toggle">Demo</button>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- ============ HOME ============ -->
+  <section id="screen-home" class="screen">
+    <div class="card hero">
+      <img class="hero-img" src="img/hero.jpg" alt="">
+      <div class="hero-body">
+        <div class="hero-top">
+          <h1 data-i18n="home.today">Today's appointment</h1>
+          <span id="home-status" class="pill info"></span>
+        </div>
+        <dl class="appt">
+          <div><dt data-i18n="home.hospital">Hospital</dt><dd id="appt-hospital"></dd></div>
+          <div><dt data-i18n="home.dept">Department</dt><dd id="appt-dept"></dd></div>
+          <div><dt data-i18n="home.date">Date</dt><dd id="appt-date"></dd></div>
+          <div><dt data-i18n="home.time">Time</dt><dd id="appt-time"></dd></div>
+          <div><dt data-i18n="home.entrance">Entrance</dt><dd id="appt-entrance"></dd></div>
+        </dl>
+        <div id="home-actions" class="row"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2><span class="dot dot-teal"></span><span data-i18n="home.bring">Bring with you</span></h2></div>
+      <ul id="prep-list" class="checklist"></ul>
+      <p class="hint" data-i18n="home.nophone"></p>
+    </div>
+  </section>
+
+  <!-- ============ CHECK-IN FORM (JS-rendered) ============ -->
+  <section id="screen-form" class="screen" hidden></section>
+
+  <!-- ============ TRACKER (JS-rendered) ============ -->
+  <section id="screen-track" class="screen" hidden></section>
+
+  <!-- ============ MAP / DIRECTIONS ============ -->
+  <section id="screen-map" class="screen" hidden>
+    <div class="card">
+      <div class="card-head">
+        <h2 data-i18n="map.title">Directions</h2>
+        <button class="chip" data-action="nav-track" data-i18n="map.back">Back to my visit</button>
+      </div>
+      <div class="dest-line">
+        <span id="map-dest-name" class="dest-name"></span>
+        <span id="map-dest-loc" class="dest-loc"></span>
+      </div>
+      <div class="row mode-row">
+        <button class="btn ghost mode-btn" data-action="map-mode" data-mode="std" data-i18n="map.standard">Standard route</button>
+        <button class="btn ghost mode-btn" data-action="map-mode" data-mode="free" data-i18n="map.free">Step-free route</button>
+      </div>
+      <img class="strip" src="img/corridor.jpg" alt="">
+    </div>
+
+    <div class="card map-card">
+      <h3 class="floor-h">1F <span>一樓</span></h3>
+      <svg id="map-f1" viewBox="0 0 800 512" class="floorplan" role="img" aria-label="Floor 1 map">
+        <rect x="20" y="20" width="760" height="460" rx="8" class="fp-wall"/>
+        <rect x="20" y="100" width="760" height="30" class="fp-corridor"/>
+        <rect x="20" y="330" width="760" height="30" class="fp-corridor"/>
+        <rect x="140" y="130" width="30" height="200" class="fp-corridor"/>
+        <rect x="400" y="130" width="30" height="200" class="fp-corridor"/>
+        <rect x="650" y="130" width="30" height="200" class="fp-corridor"/>
+        <rect x="400" y="360" width="30" height="20" class="fp-corridor"/>
+
+        <g id="rm-110" class="fp-room"><rect x="40" y="30" width="220" height="65" rx="5"/>
+          <text x="150" y="56" class="fp-t">Blood Draw · 抽血站</text><text x="150" y="76" class="fp-s">110</text></g>
+        <g id="rm-pay" class="fp-room"><rect x="350" y="30" width="240" height="65" rx="5"/>
+          <text x="470" y="50" class="fp-t">Payment · 繳費櫃檯</text>
+          <g id="rm-c3" class="fp-sub"><rect x="472" y="56" width="52" height="32" rx="3"/><text x="498" y="77" class="fp-s">C3</text></g>
+          <g class="fp-sub"><rect x="356" y="56" width="52" height="32" rx="3"/><text x="382" y="77" class="fp-s">C1</text></g>
+          <g class="fp-sub"><rect x="414" y="56" width="52" height="32" rx="3"/><text x="440" y="77" class="fp-s">C2</text></g>
+          <g class="fp-sub"><rect x="530" y="56" width="52" height="32" rx="3"/><text x="556" y="77" class="fp-s">C4</text></g>
+        </g>
+        <g id="rm-pharm2" class="fp-room"><rect x="600" y="30" width="140" height="65" rx="5"/>
+          <text x="670" y="56" class="fp-t">Pharmacy · 藥局</text><text x="670" y="76" class="fp-s">Window 2 · 2 號窗口</text></g>
+
+        <g id="rm-reg" class="fp-room"><rect x="40" y="140" width="100" height="190" rx="5"/>
+          <text x="90" y="222" class="fp-t sm">Registration</text><text x="90" y="242" class="fp-s">報到櫃檯</text><text x="90" y="260" class="fp-s">101–104</text></g>
+        <g id="rm-waitb" class="fp-room"><rect x="200" y="140" width="180" height="190" rx="5"/>
+          <text x="290" y="222" class="fp-t">Waiting Area</text><text x="290" y="242" class="fp-s">B 候診區</text><text x="290" y="285" class="fp-s">🪑 🪑 🪑</text></g>
+        <g id="rm-elev" class="fp-room"><rect x="450" y="130" width="80" height="85" rx="5"/>
+          <text x="490" y="168" class="fp-t sm">Elevator</text><text x="490" y="188" class="fp-s">電梯 B</text></g>
+        <g id="rm-esc" class="fp-room"><rect x="450" y="250" width="80" height="80" rx="5"/>
+          <text x="490" y="285" class="fp-t sm">Escalator</text><text x="490" y="305" class="fp-s">電扶梯</text></g>
+
+        <g id="rm-lobby" class="fp-room"><rect x="300" y="380" width="240" height="90" rx="5"/>
+          <text x="420" y="422" class="fp-t">Lobby · 大廳</text>
+          <rect x="370" y="360" width="100" height="16" rx="4" class="fp-desk"/>
+          <text x="420" y="372" class="fp-s">Information 服務台</text>
+          <rect x="404" y="470" width="32" height="10" class="fp-door"/>
+          <path d="M420 505 L410 482 h20 z" class="fp-arrow"/>
+        </g>
+        <g id="route-f1" class="fp-route"></g>
+      </svg>
+    </div>
+
+    <div class="card map-card" id="map-f2-wrap">
+      <h3 class="floor-h">2F <span>二樓</span></h3>
+      <svg id="map-f2" viewBox="0 0 800 512" class="floorplan" role="img" aria-label="Floor 2 map">
+        <rect x="20" y="20" width="760" height="460" rx="8" class="fp-wall"/>
+        <rect x="20" y="100" width="760" height="30" class="fp-corridor"/>
+        <rect x="20" y="330" width="760" height="30" class="fp-corridor"/>
+        <rect x="140" y="130" width="30" height="200" class="fp-corridor"/>
+        <rect x="400" y="130" width="30" height="200" class="fp-corridor"/>
+        <rect x="650" y="130" width="30" height="200" class="fp-corridor"/>
+
+        <g class="fp-room dim"><rect x="40" y="30" width="80" height="65" rx="5"/><text x="80" y="56" class="fp-t">201</text></g>
+        <g class="fp-room dim"><rect x="130" y="30" width="80" height="65" rx="5"/><text x="170" y="56" class="fp-t">202</text></g>
+        <g class="fp-room dim"><rect x="220" y="30" width="80" height="65" rx="5"/><text x="260" y="56" class="fp-t">203</text></g>
+        <g class="fp-room dim"><rect x="310" y="30" width="80" height="65" rx="5"/><text x="350" y="56" class="fp-t">204</text></g>
+        <g id="rm-205" class="fp-room"><rect x="400" y="30" width="80" height="65" rx="5"/>
+          <text x="440" y="52" class="fp-t">205</text><text x="440" y="76" class="fp-s">診間</text></g>
+        <g class="fp-room dim"><rect x="490" y="30" width="80" height="65" rx="5"/><text x="530" y="56" class="fp-t">206</text></g>
+        <g class="fp-room dim"><rect x="580" y="30" width="80" height="65" rx="5"/><text x="620" y="56" class="fp-t">207</text></g>
+        <g class="fp-room dim"><rect x="670" y="30" width="80" height="65" rx="5"/><text x="710" y="56" class="fp-t">208</text></g>
+
+        <g class="fp-room dim"><rect x="200" y="140" width="180" height="190" rx="5"/>
+          <text x="290" y="222" class="fp-t sm">Nursing Station</text><text x="290" y="242" class="fp-s">護理站</text></g>
+        <g id="rm-elev2" class="fp-room"><rect x="450" y="130" width="80" height="85" rx="5"/>
+          <text x="490" y="168" class="fp-t sm">Elevator</text><text x="490" y="188" class="fp-s">電梯 B</text></g>
+        <g id="rm-esc2" class="fp-room"><rect x="450" y="250" width="80" height="80" rx="5"/>
+          <text x="490" y="285" class="fp-t sm">Escalator</text><text x="490" y="305" class="fp-s">電扶梯</text></g>
+        <g class="fp-room dim"><rect x="300" y="380" width="240" height="90" rx="5"/>
+          <text x="420" y="422" class="fp-t sm">Atrium</text><text x="420" y="440" class="fp-s">中庭</text></g>
+        <g id="route-f2" class="fp-route"></g>
+      </svg>
+    </div>
+
+    <div class="card">
+      <h3 class="dir-h">🧭 <span data-i18n="map.steps">Step-by-step</span></h3>
+      <ol id="dir-list" class="dirs"></ol>
+      <div class="legend">
+        <span><i class="lg-start"></i><span data-i18n="map.legend.start">Start</span></span>
+        <span><i class="lg-end"></i><span data-i18n="map.legend.end">Destination / transfer</span></span>
+        <span class="hint" data-i18n="map.notscale">Schematic map — not to scale</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMMUNICATION AID ============ -->
+  <section id="screen-comm" class="screen" hidden>
+    <div class="card">
+      <div class="card-head">
+        <h2 data-i18n="comm.title">Communication aid</h2>
+        <button class="chip" data-action="nav-track" data-i18n="comm.backbtn">Back to my visit</button>
+      </div>
+      <img class="strip" src="img/care.jpg" alt="">
+      <p class="hint" data-i18n="comm.tap">Tap where you feel discomfort</p>
+      <div class="comm-grid">
+        <svg id="body-svg" viewBox="0 0 200 320" class="bodysvg" role="img" aria-label="Body diagram">
+          <g class="bd-region" data-action="region" data-region="head"><circle cx="100" cy="38" r="24"/><text x="100" y="43" class="bd-t">頭</text></g>
+          <g class="bd-region" data-action="region" data-region="neck"><rect x="90" y="62" width="20" height="14" rx="4"/></g>
+          <g class="bd-region" data-action="region" data-region="chest"><path d="M70 78 q30 -8 60 0 v45 q-30 8 -60 0 z"/></g>
+          <g class="bd-region" data-action="region" data-region="abdomen"><path d="M70 125 q30 -8 60 0 v45 q-30 8 -60 0 z"/></g>
+          <g class="bd-region" data-action="region" data-region="pelvis"><path d="M72 172 q28 -8 56 0 l-4 26 q-24 6 -48 0 z"/></g>
+          <g class="bd-region" data-action="region" data-region="armL"><rect x="42" y="80" width="22" height="85" rx="10"/></g>
+          <g class="bd-region" data-action="region" data-region="armR"><rect x="136" y="80" width="22" height="85" rx="10"/></g>
+          <g class="bd-region" data-action="region" data-region="legL"><rect x="76" y="200" width="20" height="100" rx="10"/></g>
+          <g class="bd-region" data-action="region" data-region="legR"><rect x="104" y="200" width="20" height="100" rx="10"/></g>
+        </svg>
+        <div class="comm-side">
+          <button class="btn ghost slim" data-action="region" data-region="back">↩︎ Back · 背部</button>
+          <label class="fld"><span class="fld-l" data-i18n="comm.feeling">How it feels</span>
+            <select id="comm-feeling"></select></label>
+          <label class="fld"><span class="fld-l" data-i18n="comm.since">For how long</span>
+            <select id="comm-since"></select></label>
+          <div id="comm-preview"></div>
+          <p class="hint" data-i18n="comm.private">Shown privately as patient-reported information — the clinician will confirm it.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>📄 <span data-i18n="comm.certtitle">Medical certificate checklist</span></h2></div>
+      <button id="cert-need-btn" class="btn ghost slim" data-action="cert-need">🙋 <span data-i18n="comm.certneed">I need a medical certificate</span></button>
+      <ol id="cert-list" class="certs"></ol>
+    </div>
+  </section>
+
+  <!-- ============ PAYMENT (JS-rendered) ============ -->
+  <section id="screen-pay" class="screen" hidden></section>
+
+  <!-- ============ DONE (JS-rendered) ============ -->
+  <section id="screen-done" class="screen" hidden></section>
+
+</main>
+
+<!-- ============ FLOATING: ASSISTANT ============ -->
+<button id="asst-fab" class="fab" data-action="asst-open" aria-label="Ask the assistant">💬</button>
+<aside id="asst" class="asst" hidden>
+  <div class="asst-head">
+    <b>💬 <span data-i18n="asst.title">Visit assistant</span></b>
+    <button class="chip" data-action="asst-close">×</button>
+  </div>
+  <p class="asst-note" data-i18n="asst.note">Demo answers are pre-written — in the full system this connects to an AI assistant.</p>
+  <div id="asst-msgs" class="asst-msgs"><div class="msg bot" data-i18n="asst.hello">Hello! I can help with hospital procedures and directions.</div></div>
+  <div id="asst-quick" class="asst-quick"></div>
+  <div class="asst-inrow">
+    <input id="asst-input" type="text" data-i18n-ph="asst.ph" placeholder="Type your question…">
+    <button class="btn primary" data-action="asst-send" data-i18n="asst.send">Send</button>
+  </div>
+</aside>
+
+<!-- ============ FLOATING: DEMO PANEL ============ -->
+<aside id="demo-panel" class="demo-panel" hidden>
+  <div class="demo-head">
+    <b data-i18n="demo.title">Demo control (simulates the hospital backend)</b>
+    <button class="chip" data-action="demo-close">×</button>
+  </div>
+  <div id="demo-body"></div>
+</aside>
+
+<!-- ============ OVERLAYS ============ -->
+<div id="toasts" aria-live="polite"></div>
+
+<div id="staff-overlay" class="staff-overlay" hidden>
+  <div class="staff-card">
+    <div id="staff-text"></div>
+    <p class="hint" data-i18n="comm.private"></p>
+    <button class="btn primary" data-action="staff-close" data-i18n="comm.close">Close</button>
+  </div>
+</div>
+
+<div id="qr-overlay" class="staff-overlay" hidden>
+  <div class="staff-card">
+    <div class="qr-wrap">
+      <div id="qr-box" class="qr"></div>
+      <p class="hint" data-i18n="qr.hint">Show this at the registration counter, or scan the QR code at the hospital entrance to open the check-in form.</p>
+    </div>
+    <button class="btn primary" data-action="qr-close" data-i18n="comm.close">Close</button>
+  </div>
+</div>
+
+<div id="tv-overlay" class="tv-overlay" hidden>
+  <div class="tv-frame">
+    <div class="tv-head">
+      <b data-i18n="tv.title">Waiting-room display</b>
+      <button class="chip" data-action="tv-close" data-i18n="tv.exit">Exit TV view</button>
+    </div>
+    <div class="tv-serving">
+      <span class="tv-label" data-i18n="tv.serving">Now serving</span>
+      <span id="tv-now" class="tv-num">A021</span>
+    </div>
+    <div id="tv-dest" class="tv-dest"></div>
+    <div id="tv-nexts" class="tv-nexts"></div>
+    <div id="tv-mine" class="tv-mine"></div>
+  </div>
+</div>
+
+<script src="js/i18n.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
