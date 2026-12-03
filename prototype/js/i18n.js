@@ -9,6 +9,33 @@ try { LANG = localStorage.getItem('hvc-lang') || 'en'; } catch (e) {}
 const T = {
   'app.title':      ['Hospital Visit Companion', '醫院就診好幫手'],
   'app.subtitle':   ['Prototype demo', '原型示範'],
+  'app.brand':      ['Visit Companion', '就診好幫手'],
+  'app.brandsub':   ['就診好幫手', 'Visit Companion'],
+
+  'dock.visit':     ['My visit', '我的就診'],
+  'dock.map':       ['Map', '地圖'],
+  'dock.talk':      ['Show staff', '溝通輔助'],
+  'dock.help':      ['Help', '幫助'],
+
+  'nav.home':       ['Home', '首頁'],
+  'nav.close':      ['Close', '關閉'],
+  'nav.main':       ['Main', '主選單'],
+  'access.title':   ['Text size and accessibility', '字體與無障礙設定'],
+  'access.entry':   ['Bigger text and easy view', '放大字體與簡易模式'],
+  'access.done':    ['Done', '完成'],
+  'help.title':     ['Help', '需要幫助'],
+  'comm.list':      ['Or choose from a list', '或從清單選擇'],
+  'comm.bodylabel': ['Body diagram', '身體部位圖'],
+  'map.f1':         ['Floor 1 map', '一樓平面圖'],
+  'map.f2':         ['Floor 2 map', '二樓平面圖'],
+  'staff.speak':    ['Say it aloud in Chinese', '用中文唸出來'],
+  'taigi.title':    ['Taiwanese recordings', '台語錄音'],
+  'test.title':     ['Usability test', '易用性測試'],
+
+  'home.greet':     ['Hello, Alex', '亞歷，您好'],
+  'home.doctor':    ['Doctor', '看診醫師'],
+  'comm.yourleft':  ['Your left', '您的左側'],
+  'comm.yourright': ['Your right', '您的右側'],
 
   'demo.toggle':    ['Demo', '示範'],
   'demo.title':     ['Demo control (simulates the hospital backend)', '示範控制（模擬醫院後端）'],
@@ -32,6 +59,8 @@ const T = {
   'map.legend.end':  ['Destination / transfer', '目的地／轉乘處'],
   'map.notscale':    ['Schematic map — not to scale', '示意圖，非按實際比例'],
   'map.back':       ['Back to my visit', '返回就診進度'],
+  'find.title':     ['Find a place', '尋找地點'],
+  'find.btn':       ['Find another place', '尋找其他地點'],
 
   'comm.title':     ['Communication aid', '溝通輔助'],
   'comm.backbtn':   ['Back to my visit', '返回就診進度'],
@@ -78,6 +107,9 @@ function L(o) {
 }
 
 function applyI18n(root) {
+  (root || document).querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+    el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+  });
   (root || document).querySelectorAll('[data-i18n]').forEach(function (el) {
     el.textContent = t(el.getAttribute('data-i18n'));
   });

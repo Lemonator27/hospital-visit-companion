@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wall signs · 牆上標示</title>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/signs.css">
+</head>
+<body class="signs-page">
+<main>
+  <header class="signs-intro">
+    <h1>Wall signs <span lang="zh-TW">牆上標示</span></h1>
+    <p>Print this page and put one sign at each place. A person scans the code, the app learns where they are, and they choose where to go. Scan one with a phone before you print them all.</p>
+    <p>Fix each sign where a seated person can scan it too, and check your local accessibility rules for the height. Keep the surface matt so the code does not glare.</p>
+    <button class="btn primary" id="print-signs">Print · 列印</button>
+    <a class="btn ghost" href="./">Back to the app · 回到系統</a>
+  </header>
+  <div id="signs" class="signs"></div>
+</main>
+<script src="js/data.js"></script>
+<script>
+'use strict';
+const box = document.getElementById('signs');
+box.innerHTML = Object.keys(HERE).map((id) => {
+  const h = HERE[id];
+  return `<article class="wall-sign z-${h.zone}">
+    <p class="ws-top"><b>You are here</b> <span lang="zh-TW">您在這裡</span></p>
+    <h2 class="ws-name">${h.name.en}<span lang="zh-TW">${h.name.zh}</span></h2>
+    <p class="ws-floor">${h.floor.en} · <span lang="zh-TW">${h.floor.zh}</span></p>
+    <img class="ws-qr" src="signs/${id}.svg" alt="QR code for ${h.name.en}, ${h.floor.en}. It opens the hospital route finder.">
+    <p class="ws-how"><b>Scan to find your way</b> <span lang="zh-TW">掃描即可查詢路線</span></p>
+    <p class="ws-help">Need help? Ask at the information desk. <span lang="zh-TW">需要協助請洽服務台。</span></p>
+  </article>`;
+}).join('');
+document.getElementById('print-signs').addEventListener('click', () => window.print());
+</script>
+</body>
+</html>

@@ -4,20 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hospital Visit Companion · 醫院就診好幫手</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230b7fa3'/><path d='M42 20h16v22h22v16H58v22H42V58H20V42h22z' fill='white'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230f2d44'/><path d='M40 18h20v22h22v20H60v22H40V60H18V40h22z' fill='white'/></svg>">
+<meta name="theme-color" content="#0f2d44">
+<link rel="preload" href="fonts/atkinson-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
+<!-- usability test task (hidden unless a test is running) -->
+<div id="testbar" class="testbar" role="region" aria-label="Test task" hidden></div>
+
 <header class="topbar">
-  <button class="brand" data-action="nav-home" aria-label="Home">
-    <span class="logo" aria-hidden="true">✚</span>
-    <span class="brand-t" data-i18n="app.title">Hospital Visit Companion</span>
+  <button class="brand" data-action="nav-home" data-i18n-aria="nav.home">
+    <span class="logo" data-icon="cross"></span>
+    <span class="brand-t"><b data-i18n="app.brand">Visit Companion</b><small data-i18n="app.brandsub">就診好幫手</small></span>
   </button>
   <div class="topbar-actions">
-    <button id="btn-kiosk" class="chip" data-action="kiosk">🖥️ Kiosk</button>
+    <button id="btn-kiosk" class="chip" data-action="kiosk"></button>
     <button id="btn-lang" class="chip" data-action="lang">繁中</button>
-    <button id="btn-bigtext" class="chip" data-action="big" aria-label="Larger text">A+</button>
+    <button id="btn-access" class="chip" data-action="access-open" data-i18n-aria="access.title">Aa</button>
     <button class="chip chip-demo" data-action="demo-open" data-i18n="demo.toggle">Demo</button>
   </div>
 </header>
@@ -26,28 +31,40 @@
 
   <!-- ============ HOME ============ -->
   <section id="screen-home" class="screen">
-    <div class="card hero">
-      <img class="hero-img" src="img/hero.jpg" alt="">
-      <div class="hero-body">
-        <div class="hero-top">
-          <h1 data-i18n="home.today">Today's appointment</h1>
-          <span id="home-status" class="pill info"></span>
-        </div>
-        <dl class="appt">
-          <div><dt data-i18n="home.hospital">Hospital</dt><dd id="appt-hospital"></dd></div>
-          <div><dt data-i18n="home.dept">Department</dt><dd id="appt-dept"></dd></div>
-          <div><dt data-i18n="home.date">Date</dt><dd id="appt-date"></dd></div>
-          <div><dt data-i18n="home.time">Time</dt><dd id="appt-time"></dd></div>
-          <div><dt data-i18n="home.entrance">Entrance</dt><dd id="appt-entrance"></dd></div>
-        </dl>
-        <div id="home-actions" class="row"></div>
+    <div class="welcome">
+      <img class="welcome-img" src="img/hero.jpg" alt="">
+      <div class="welcome-text">
+        <p data-i18n="home.greet">Hello, Alex</p>
+        <h1 data-i18n="home.today">Today's appointment</h1>
       </div>
     </div>
 
+    <button class="access-entry" data-action="access-open">
+      <span class="aa" aria-hidden="true">Aa</span><b data-i18n="access.entry">Bigger text and easy view</b><span data-icon="arrow"></span>
+    </button>
+
+    <article class="pass">
+      <div class="pass-head">
+        <div><span class="sr-only" data-i18n="home.hospital">Hospital</span><b id="appt-hospital"></b><small id="appt-hospital-alt"></small></div>
+        <span id="home-status" class="pill"></span>
+      </div>
+      <div class="pass-time">
+        <div><span class="sr-only" data-i18n="home.time">Time</span><span id="appt-time" class="pass-clock"></span></div>
+        <div><span class="sr-only" data-i18n="home.date">Date</span><span id="appt-date" class="pass-date"></span></div>
+      </div>
+      <dl class="pass-grid">
+        <div><dt data-i18n="home.dept">Department</dt><dd id="appt-dept"></dd><dd id="appt-dept-alt" class="alt"></dd></div>
+        <div><dt data-i18n="home.doctor">Doctor</dt><dd id="appt-doctor"></dd><dd id="appt-doctor-alt" class="alt"></dd></div>
+        <div class="wide"><dt data-i18n="home.entrance">Entrance</dt><dd id="appt-entrance"></dd><dd id="appt-entrance-alt" class="alt"></dd></div>
+      </dl>
+      <div class="tear" aria-hidden="true"></div>
+      <div id="home-actions" class="pass-actions"></div>
+    </article>
+
     <div class="card">
-      <div class="card-head"><h2><span class="dot dot-teal"></span><span data-i18n="home.bring">Bring with you</span></h2></div>
-      <ul id="prep-list" class="checklist"></ul>
-      <p class="hint" data-i18n="home.nophone"></p>
+      <h2 data-i18n="home.bring">Bring with you</h2>
+      <ul id="prep-list" class="bring"></ul>
+      <p class="note"><span data-icon="kiosk"></span><span data-i18n="home.nophone"></span></p>
     </div>
   </section>
 
@@ -59,25 +76,32 @@
 
   <!-- ============ MAP / DIRECTIONS ============ -->
   <section id="screen-map" class="screen" hidden>
-    <div class="card">
-      <div class="card-head">
-        <h2 data-i18n="map.title">Directions</h2>
+    <div class="map-head" id="map-head">
+      <div class="map-head-top">
+        <h1 data-i18n="map.title">Directions</h1>
         <button class="chip" data-action="nav-track" data-i18n="map.back">Back to my visit</button>
       </div>
       <div class="dest-line">
-        <span id="map-dest-name" class="dest-name"></span>
-        <span id="map-dest-loc" class="dest-loc"></span>
+        <span id="map-dest-code" class="dest-code"></span>
+        <div>
+          <span id="map-dest-name" class="dest-name"></span>
+          <span id="map-dest-alt" class="dest-alt"></span>
+          <span id="map-dest-loc" class="dest-loc"></span>
+        </div>
       </div>
-      <div class="row mode-row">
-        <button class="btn ghost mode-btn" data-action="map-mode" data-mode="std" data-i18n="map.standard">Standard route</button>
-        <button class="btn ghost mode-btn" data-action="map-mode" data-mode="free" data-i18n="map.free">Step-free route</button>
-      </div>
-      <img class="strip" src="img/corridor.jpg" alt="">
+      <p id="map-from" class="map-from" hidden></p>
+    </div>
+    <div class="segmented mode-row">
+      <button class="mode-btn" data-action="map-mode" data-mode="std"><span data-icon="route"></span><span data-i18n="map.standard">Standard route</span></button>
+      <button class="mode-btn" data-action="map-mode" data-mode="free"><span data-icon="wheelchair"></span><span data-i18n="map.free">Step-free route</span></button>
     </div>
 
-    <div class="card map-card">
-      <h3 class="floor-h">1F <span>一樓</span></h3>
-      <svg id="map-f1" viewBox="0 0 800 512" class="floorplan" role="img" aria-label="Floor 1 map">
+    <p id="map-change" class="note change-note" hidden></p>
+
+    <div class="floors">
+    <div class="card map-card" id="map-f1-wrap">
+      <h2 class="floor-h">1F <span>一樓</span></h2>
+      <svg id="map-f1" viewBox="0 0 800 512" class="floorplan" role="img" data-i18n-aria="map.f1">
         <rect x="20" y="20" width="760" height="460" rx="8" class="fp-wall"/>
         <rect x="20" y="100" width="760" height="30" class="fp-corridor"/>
         <rect x="20" y="330" width="760" height="30" class="fp-corridor"/>
@@ -86,31 +110,31 @@
         <rect x="650" y="130" width="30" height="200" class="fp-corridor"/>
         <rect x="400" y="360" width="30" height="20" class="fp-corridor"/>
 
-        <g id="rm-110" class="fp-room"><rect x="40" y="30" width="220" height="65" rx="5"/>
+        <g id="rm-110" class="fp-room z-test"><rect x="40" y="30" width="220" height="65" rx="5"/>
           <text x="150" y="56" class="fp-t">Blood Draw · 抽血站</text><text x="150" y="76" class="fp-s">110</text></g>
-        <g id="rm-pay" class="fp-room"><rect x="350" y="30" width="240" height="65" rx="5"/>
+        <g id="rm-pay" class="fp-room z-pay"><rect x="350" y="30" width="240" height="65" rx="5"/>
           <text x="470" y="50" class="fp-t">Payment · 繳費櫃檯</text>
           <g id="rm-c3" class="fp-sub"><rect x="472" y="56" width="52" height="32" rx="3"/><text x="498" y="77" class="fp-s">C3</text></g>
           <g class="fp-sub"><rect x="356" y="56" width="52" height="32" rx="3"/><text x="382" y="77" class="fp-s">C1</text></g>
           <g class="fp-sub"><rect x="414" y="56" width="52" height="32" rx="3"/><text x="440" y="77" class="fp-s">C2</text></g>
           <g class="fp-sub"><rect x="530" y="56" width="52" height="32" rx="3"/><text x="556" y="77" class="fp-s">C4</text></g>
         </g>
-        <g id="rm-pharm2" class="fp-room"><rect x="600" y="30" width="140" height="65" rx="5"/>
+        <g id="rm-pharm2" class="fp-room z-pharm"><rect x="600" y="30" width="140" height="65" rx="5"/>
           <text x="670" y="56" class="fp-t">Pharmacy · 藥局</text><text x="670" y="76" class="fp-s">Window 2 · 2 號窗口</text></g>
 
-        <g id="rm-reg" class="fp-room"><rect x="40" y="140" width="100" height="190" rx="5"/>
+        <g id="rm-reg" class="fp-room z-checkin"><rect x="40" y="140" width="100" height="190" rx="5"/>
           <text x="90" y="222" class="fp-t sm">Registration</text><text x="90" y="242" class="fp-s">報到櫃檯</text><text x="90" y="260" class="fp-s">101–104</text></g>
-        <g id="rm-waitb" class="fp-room"><rect x="200" y="140" width="180" height="190" rx="5"/>
-          <text x="290" y="222" class="fp-t">Waiting Area</text><text x="290" y="242" class="fp-s">B 候診區</text><text x="290" y="285" class="fp-s">🪑 🪑 🪑</text></g>
-        <g id="rm-elev" class="fp-room"><rect x="450" y="130" width="80" height="85" rx="5"/>
+        <g id="rm-waitb" class="fp-room z-wait"><rect x="200" y="140" width="180" height="190" rx="5"/>
+          <text x="290" y="222" class="fp-t">Waiting Area</text><text x="290" y="242" class="fp-s">B 候診區</text><path class="fp-seats" d="M232 276h24m22 0h24m22 0h24M232 298h24m22 0h24m22 0h24"/></g>
+        <g id="rm-elev" class="fp-room z-info"><rect x="450" y="130" width="80" height="85" rx="5"/>
           <text x="490" y="168" class="fp-t sm">Elevator</text><text x="490" y="188" class="fp-s">電梯 B</text></g>
         <g id="rm-esc" class="fp-room"><rect x="450" y="250" width="80" height="80" rx="5"/>
           <text x="490" y="285" class="fp-t sm">Escalator</text><text x="490" y="305" class="fp-s">電扶梯</text></g>
 
-        <g id="rm-lobby" class="fp-room"><rect x="300" y="380" width="240" height="90" rx="5"/>
+        <g id="rm-lobby" class="fp-room z-info"><rect x="300" y="380" width="240" height="90" rx="5"/>
           <text x="420" y="422" class="fp-t">Lobby · 大廳</text>
-          <rect x="370" y="360" width="100" height="16" rx="4" class="fp-desk"/>
-          <text x="420" y="372" class="fp-s">Information 服務台</text>
+          <rect x="345" y="358" width="150" height="20" rx="4" class="fp-desk"/>
+          <text x="420" y="373" class="fp-s">Information 服務台</text>
           <rect x="404" y="470" width="32" height="10" class="fp-door"/>
           <path d="M420 505 L410 482 h20 z" class="fp-arrow"/>
         </g>
@@ -119,8 +143,8 @@
     </div>
 
     <div class="card map-card" id="map-f2-wrap">
-      <h3 class="floor-h">2F <span>二樓</span></h3>
-      <svg id="map-f2" viewBox="0 0 800 512" class="floorplan" role="img" aria-label="Floor 2 map">
+      <h2 class="floor-h">2F <span>二樓</span></h2>
+      <svg id="map-f2" viewBox="0 0 800 512" class="floorplan" role="img" data-i18n-aria="map.f2">
         <rect x="20" y="20" width="760" height="460" rx="8" class="fp-wall"/>
         <rect x="20" y="100" width="760" height="30" class="fp-corridor"/>
         <rect x="20" y="330" width="760" height="30" class="fp-corridor"/>
@@ -132,7 +156,7 @@
         <g class="fp-room dim"><rect x="130" y="30" width="80" height="65" rx="5"/><text x="170" y="56" class="fp-t">202</text></g>
         <g class="fp-room dim"><rect x="220" y="30" width="80" height="65" rx="5"/><text x="260" y="56" class="fp-t">203</text></g>
         <g class="fp-room dim"><rect x="310" y="30" width="80" height="65" rx="5"/><text x="350" y="56" class="fp-t">204</text></g>
-        <g id="rm-205" class="fp-room"><rect x="400" y="30" width="80" height="65" rx="5"/>
+        <g id="rm-205" class="fp-room z-consult"><rect x="400" y="30" width="80" height="65" rx="5"/>
           <text x="440" y="52" class="fp-t">205</text><text x="440" y="76" class="fp-s">診間</text></g>
         <g class="fp-room dim"><rect x="490" y="30" width="80" height="65" rx="5"/><text x="530" y="56" class="fp-t">206</text></g>
         <g class="fp-room dim"><rect x="580" y="30" width="80" height="65" rx="5"/><text x="620" y="56" class="fp-t">207</text></g>
@@ -140,7 +164,7 @@
 
         <g class="fp-room dim"><rect x="200" y="140" width="180" height="190" rx="5"/>
           <text x="290" y="222" class="fp-t sm">Nursing Station</text><text x="290" y="242" class="fp-s">護理站</text></g>
-        <g id="rm-elev2" class="fp-room"><rect x="450" y="130" width="80" height="85" rx="5"/>
+        <g id="rm-elev2" class="fp-room z-info"><rect x="450" y="130" width="80" height="85" rx="5"/>
           <text x="490" y="168" class="fp-t sm">Elevator</text><text x="490" y="188" class="fp-s">電梯 B</text></g>
         <g id="rm-esc2" class="fp-room"><rect x="450" y="250" width="80" height="80" rx="5"/>
           <text x="490" y="285" class="fp-t sm">Escalator</text><text x="490" y="305" class="fp-s">電扶梯</text></g>
@@ -150,40 +174,57 @@
       </svg>
     </div>
 
+    </div>
+
     <div class="card">
-      <h3 class="dir-h">🧭 <span data-i18n="map.steps">Step-by-step</span></h3>
+      <h2 data-i18n="map.steps">Step-by-step</h2>
       <ol id="dir-list" class="dirs"></ol>
       <div class="legend">
         <span><i class="lg-start"></i><span data-i18n="map.legend.start">Start</span></span>
         <span><i class="lg-end"></i><span data-i18n="map.legend.end">Destination / transfer</span></span>
-        <span class="hint" data-i18n="map.notscale">Schematic map — not to scale</span>
+        <button class="chip" id="btn-zoom" data-action="map-zoom"></button>
       </div>
+      <p class="hint" data-i18n="map.notscale">Schematic map — not to scale</p>
     </div>
+    <button class="btn ghost wide" data-action="nav-find"><span data-icon="pin"></span><span data-i18n="find.btn">Find another place</span></button>
+  </section>
+
+  <!-- ============ FIND A PLACE (from any wall sign) ============ -->
+  <section id="screen-find" class="screen" hidden>
+    <div class="page-head">
+      <h1 data-i18n="find.title">Find a place</h1>
+      <button class="chip" data-action="nav-track" data-i18n="map.back">Back to my visit</button>
+    </div>
+    <div id="find-body"></div>
   </section>
 
   <!-- ============ COMMUNICATION AID ============ -->
   <section id="screen-comm" class="screen" hidden>
+    <div class="page-head">
+      <h1 data-i18n="comm.title">Communication aid</h1>
+      <button class="chip" data-action="nav-track" data-i18n="comm.backbtn">Back to my visit</button>
+    </div>
     <div class="card">
-      <div class="card-head">
-        <h2 data-i18n="comm.title">Communication aid</h2>
-        <button class="chip" data-action="nav-track" data-i18n="comm.backbtn">Back to my visit</button>
-      </div>
-      <img class="strip" src="img/care.jpg" alt="">
-      <p class="hint" data-i18n="comm.tap">Tap where you feel discomfort</p>
+      <h2 data-i18n="comm.tap">Tap where you feel discomfort</h2>
       <div class="comm-grid">
-        <svg id="body-svg" viewBox="0 0 200 320" class="bodysvg" role="img" aria-label="Body diagram">
-          <g class="bd-region" data-action="region" data-region="head"><circle cx="100" cy="38" r="24"/><text x="100" y="43" class="bd-t">頭</text></g>
-          <g class="bd-region" data-action="region" data-region="neck"><rect x="90" y="62" width="20" height="14" rx="4"/></g>
-          <g class="bd-region" data-action="region" data-region="chest"><path d="M70 78 q30 -8 60 0 v45 q-30 8 -60 0 z"/></g>
-          <g class="bd-region" data-action="region" data-region="abdomen"><path d="M70 125 q30 -8 60 0 v45 q-30 8 -60 0 z"/></g>
-          <g class="bd-region" data-action="region" data-region="pelvis"><path d="M72 172 q28 -8 56 0 l-4 26 q-24 6 -48 0 z"/></g>
-          <g class="bd-region" data-action="region" data-region="armL"><rect x="42" y="80" width="22" height="85" rx="10"/></g>
-          <g class="bd-region" data-action="region" data-region="armR"><rect x="136" y="80" width="22" height="85" rx="10"/></g>
-          <g class="bd-region" data-action="region" data-region="legL"><rect x="76" y="200" width="20" height="100" rx="10"/></g>
-          <g class="bd-region" data-action="region" data-region="legR"><rect x="104" y="200" width="20" height="100" rx="10"/></g>
-        </svg>
+        <div class="body-wrap">
+          <div class="body-sides"><span data-i18n="comm.yourleft">Your left</span><span data-i18n="comm.yourright">Your right</span></div>
+          <svg id="body-svg" viewBox="0 0 200 340" class="bodysvg" role="group" data-i18n-aria="comm.bodylabel">
+            <g class="bd-region" data-action="region" data-region="head"><circle cx="100" cy="36" r="27"/><text x="100" y="42" class="bd-t">頭</text></g>
+            <g class="bd-region" data-action="region" data-region="neck"><rect x="89" y="63" width="22" height="14" rx="4"/></g>
+            <g class="bd-region" data-action="region" data-region="chest"><path d="M68 80Q100 73 132 80L129 128Q100 135 71 128Z"/></g>
+            <g class="bd-region" data-action="region" data-region="abdomen"><path d="M71 131Q100 138 129 131L127 172Q100 179 73 172Z"/></g>
+            <g class="bd-region" data-action="region" data-region="pelvis"><path d="M73 175Q100 182 127 175L131 206Q115 214 102 207L100 199L98 207Q85 214 69 206Z"/></g>
+            <g class="bd-region" data-action="region" data-region="armL"><path d="M65 81Q50 83 46 99L32 178Q31 189 40 190Q48 191 50 182L67 112Z"/></g>
+            <g class="bd-region" data-action="region" data-region="armR"><path d="M135 81Q150 83 154 99L168 178Q169 189 160 190Q152 191 150 182L133 112Z"/></g>
+            <g class="bd-region" data-action="region" data-region="legL"><path d="M69 210Q84 218 98 211L95 320Q94 331 85 331Q76 331 76 320Z"/></g>
+            <g class="bd-region" data-action="region" data-region="legR"><path d="M102 211Q116 218 131 210L124 320Q124 331 115 331Q106 331 105 320Z"/></g>
+          </svg>
+          <button class="btn ghost slim" data-action="region" data-region="back">Back · 背部</button>
+        </div>
         <div class="comm-side">
-          <button class="btn ghost slim" data-action="region" data-region="back">↩︎ Back · 背部</button>
+          <label class="fld"><span class="fld-l" data-i18n="comm.list">Or choose from a list</span>
+            <select id="comm-region"></select></label>
           <label class="fld"><span class="fld-l" data-i18n="comm.feeling">How it feels</span>
             <select id="comm-feeling"></select></label>
           <label class="fld"><span class="fld-l" data-i18n="comm.since">For how long</span>
@@ -195,8 +236,8 @@
     </div>
 
     <div class="card">
-      <div class="card-head"><h2>📄 <span data-i18n="comm.certtitle">Medical certificate checklist</span></h2></div>
-      <button id="cert-need-btn" class="btn ghost slim" data-action="cert-need">🙋 <span data-i18n="comm.certneed">I need a medical certificate</span></button>
+      <h2 data-i18n="comm.certtitle">Medical certificate checklist</h2>
+      <button id="cert-need-btn" class="btn ghost wide" data-action="cert-need"><span data-icon="doc"></span><span data-i18n="comm.certneed">I need a medical certificate</span></button>
       <ol id="cert-list" class="certs"></ol>
     </div>
   </section>
@@ -213,29 +254,36 @@
 </main>
 
 <!-- ============ KIOSK: call-for-assistance (visible only in kiosk mode) ============ -->
-<button id="kiosk-help" data-action="assisted">🧑‍⚕️<span>請人員協助</span><span>Call for assistance</span></button>
+<button id="kiosk-help" data-action="assisted"><span data-icon="person"></span><span>請人員協助</span><span>Call for assistance</span></button>
 
-<!-- ============ FLOATING: ASSISTANT ============ -->
-<button id="asst-fab" class="fab" data-action="asst-open" aria-label="Ask the assistant">💬</button>
-<aside id="asst" class="asst" hidden>
+<!-- ============ BOTTOM NAVIGATION (thumb zone) ============ -->
+<nav class="dock" data-i18n-aria="nav.main">
+  <button data-action="nav-visit" data-tab="visit"><span data-icon="route"></span><span data-i18n="dock.visit">My visit</span></button>
+  <button data-action="nav-map" data-tab="map"><span data-icon="map"></span><span data-i18n="dock.map">Map</span></button>
+  <button data-action="nav-comm" data-tab="comm"><span data-icon="talk"></span><span data-i18n="dock.talk">Show staff</span></button>
+  <button data-action="help-open"><span data-icon="question"></span><span data-i18n="dock.help">Help</span></button>
+</nav>
+
+<!-- ============ ASSISTANT ============ -->
+<div id="asst" class="asst" role="dialog" aria-labelledby="asst-title" hidden>
   <div class="asst-head">
-    <b>💬 <span data-i18n="asst.title">Visit assistant</span></b>
-    <button class="chip" data-action="asst-close">×</button>
+    <b id="asst-title" data-i18n="asst.title">Visit assistant</b>
+    <button class="chip" data-action="asst-close" data-dismiss data-i18n-aria="nav.close"><span data-icon="close"></span></button>
   </div>
   <p class="asst-note" data-i18n="asst.note">Demo answers are pre-written — in the full system this connects to an AI assistant.</p>
   <div id="asst-msgs" class="asst-msgs"><div class="msg bot" data-i18n="asst.hello">Hello! I can help with hospital procedures and directions.</div></div>
   <div id="asst-quick" class="asst-quick"></div>
   <div class="asst-inrow">
-    <input id="asst-input" type="text" data-i18n-ph="asst.ph" placeholder="Type your question…">
+    <input id="asst-input" type="text" data-i18n-ph="asst.ph" data-i18n-aria="asst.ph" placeholder="Type your question…">
     <button class="btn primary" data-action="asst-send" data-i18n="asst.send">Send</button>
   </div>
-</aside>
+</div>
 
 <!-- ============ FLOATING: DEMO PANEL ============ -->
 <aside id="demo-panel" class="demo-panel" hidden>
   <div class="demo-head">
     <b data-i18n="demo.title">Demo control (simulates the hospital backend)</b>
-    <button class="chip" data-action="demo-close">×</button>
+    <button class="chip" data-action="demo-close" data-dismiss data-i18n-aria="nav.close"><span data-icon="close"></span></button>
   </div>
   <div id="demo-body"></div>
 </aside>
@@ -243,43 +291,105 @@
 <!-- ============ OVERLAYS ============ -->
 <div id="toasts" aria-live="polite"></div>
 
-<div id="staff-overlay" class="staff-overlay" hidden>
-  <div class="staff-card">
+<div id="help-overlay" class="sheet-overlay" data-modal hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="sheet-head"><h2 id="help-title" data-i18n="help.title">Help</h2>
+      <button class="chip" data-action="help-close" data-dismiss data-i18n="nav.close">Close</button></div>
+    <div id="help-body" class="sheet-body"></div>
+  </div>
+</div>
+
+<div id="access-overlay" class="sheet-overlay" data-modal hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="access-title">
+    <div class="sheet-head"><h2 id="access-title" data-i18n="access.title">Text size and accessibility</h2>
+      <button class="chip" data-action="access-close" data-dismiss data-i18n="access.done">Done</button></div>
+    <div id="access-body" class="sheet-body"></div>
+  </div>
+</div>
+
+<div id="staff-overlay" class="staff-overlay" data-modal hidden>
+  <div class="staff-card" role="dialog" aria-modal="true" aria-labelledby="staff-text">
     <div id="staff-text"></div>
-    <p class="hint" data-i18n="comm.private"></p>
-    <button class="btn primary" data-action="staff-close" data-i18n="comm.close">Close</button>
+    <button id="staff-speak" class="btn ghost" data-action="staff-speak"><span data-icon="volume"></span><span data-i18n="staff.speak">Say it aloud in Chinese</span></button>
+    <button class="btn primary" data-action="staff-close" data-dismiss data-i18n="comm.close">Close</button>
   </div>
 </div>
 
-<div id="qr-overlay" class="staff-overlay" hidden>
-  <div class="staff-card">
+<div id="qr-overlay" class="staff-overlay" data-modal hidden>
+  <div class="staff-card" role="dialog" aria-modal="true" aria-labelledby="qr-hint">
     <div class="qr-wrap">
-      <div id="qr-box" class="qr"></div>
-      <p class="hint" data-i18n="qr.hint">Show this at the registration counter, or scan the QR code at the hospital entrance to open the check-in form.</p>
+      <div id="qr-box" class="qr" aria-hidden="true"></div>
+      <p id="qr-hint" class="hint" data-i18n="qr.hint">Show this at the registration counter, or scan the QR code at the hospital entrance to open the check-in form.</p>
     </div>
-    <button class="btn primary" data-action="qr-close" data-i18n="comm.close">Close</button>
+    <button class="btn primary" data-action="qr-close" data-dismiss data-i18n="comm.close">Close</button>
   </div>
 </div>
 
-<div id="tv-overlay" class="tv-overlay" hidden>
-  <div class="tv-frame">
+<!-- public signage: both languages at once, so nobody waits for theirs -->
+<div id="tv-overlay" class="tv-overlay" data-modal hidden>
+  <div class="tv-frame" role="dialog" aria-modal="true" aria-labelledby="tv-title">
     <div class="tv-head">
-      <b data-i18n="tv.title">Waiting-room display</b>
-      <button class="chip" data-action="tv-close" data-i18n="tv.exit">Exit TV view</button>
+      <div class="tv-brand"><span class="logo" data-icon="cross"></span><b id="tv-title"></b></div>
+      <div id="tv-dest" class="tv-dest"></div>
+      <button class="chip" data-action="tv-close" data-dismiss data-i18n="tv.exit">Exit TV view</button>
     </div>
-    <div class="tv-serving">
-      <span class="tv-label" data-i18n="tv.serving">Now serving</span>
-      <span id="tv-now" class="tv-num">A021</span>
+    <div class="tv-body">
+      <div class="tv-serving">
+        <span id="tv-servinglab" class="tv-label"></span>
+        <span id="tv-now" class="tv-num">A021</span>
+      </div>
+      <div class="tv-queue">
+        <div id="tv-nextlab" class="tv-label"></div>
+        <div id="tv-nexts" class="tv-nexts"></div>
+      </div>
     </div>
-    <div id="tv-dest" class="tv-dest"></div>
-    <div id="tv-nextlab" class="tv-nextlab"></div>
-    <div id="tv-nexts" class="tv-nexts"></div>
     <div id="tv-mine" class="tv-mine"></div>
   </div>
 </div>
 
+<div id="taigi-overlay" class="sheet-overlay" data-modal hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="taigi-title">
+    <div class="sheet-head"><h2 id="taigi-title" data-i18n="taigi.title">Taiwanese recordings</h2>
+      <button class="chip" data-action="taigi-close" data-dismiss data-i18n="access.done">Done</button></div>
+    <div id="taigi-body" class="sheet-body"></div>
+  </div>
+</div>
+
+<div id="test-overlay" class="sheet-overlay" data-modal hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="test-title">
+    <div class="sheet-head"><h2 id="test-title" data-i18n="test.title">Usability test</h2>
+      <button class="chip" data-action="test-close" data-dismiss data-i18n="nav.close">Close</button></div>
+    <div id="test-body" class="sheet-body"></div>
+  </div>
+</div>
+
+<div id="idle-overlay" class="staff-overlay idle-overlay" data-modal hidden>
+  <div class="staff-card" role="alertdialog" aria-modal="true" aria-labelledby="idle-title">
+    <div id="idle-text"></div>
+    <button class="btn primary" data-action="idle-stay" data-dismiss>I’m still here · 我還在</button>
+  </div>
+</div>
+
+<!-- kiosk voice guide: also driven by arrow keys + Enter -->
+<nav id="vg-bar" class="vg-bar" aria-label="Voice guide 語音導覽" hidden>
+  <button data-vg="prev"><span data-icon="back"></span><span>Previous<br>上一項</span></button>
+  <button data-vg="choose"><span data-icon="check"></span><span>Choose<br>選擇</span></button>
+  <button data-vg="next"><span data-icon="arrow"></span><span>Next<br>下一項</span></button>
+  <button data-vg="stop" class="vg-stop">Stop voice guide · 結束語音導覽</button>
+</nav>
+
+<div id="turn-overlay" class="turn-overlay" data-modal hidden>
+  <div id="turn-body" class="turn-card" role="alertdialog" aria-modal="true" aria-labelledby="turn-title"></div>
+</div>
+
+<script src="js/icons.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/data.js"></script>
+<script src="js/access.js"></script>
+<script src="audio/nan/files.js"></script>
+<script src="js/taigi.js"></script>
+<script src="js/kiosk.js"></script>
+<script src="js/usertest.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

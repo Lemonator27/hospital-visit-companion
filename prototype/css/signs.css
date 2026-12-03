@@ -1,0 +1,29 @@
+/* Printable wall signs (signs.html) */
+.signs-page { background: #fff; }
+.signs-page main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+.signs-intro { max-width: 46rem; margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
+.signs-intro h1, .signs-intro p { flex: 1 1 100%; margin: 0; }
+.signs-intro .btn { flex: 0 0 auto; text-decoration: none; }
+.signs { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 20px; }
+.wall-sign { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 22px 18px; border: 6px solid var(--z); border-radius: 16px; background: #fff; color: var(--ink); break-inside: avoid; }
+.ws-top { margin: 0; padding: 6px 18px; border-radius: 999px; background: var(--z); color: var(--on); font-size: 1.1rem; }
+.ws-name { margin: 6px 0 0; font-size: 2.1rem; line-height: 1.15; color: var(--zt); }
+.ws-name span { display: block; font-size: 1.7rem; }
+.ws-floor { margin: 0; font-size: 1.25rem; font-weight: 700; }
+.ws-qr { width: min(100%, 15rem); height: auto; image-rendering: pixelated; }
+.ws-how { margin: 0; font-size: 1.15rem; }
+.ws-how span { display: block; }
+.ws-help { margin: 0; font-size: .95rem; color: var(--muted); }
+.ws-help span { display: block; }
+
+@media print {
+  @page { size: A4; margin: 10mm; }
+  /* styles.css hides everything but the appointment summary when printing */
+  .signs-page * { visibility: visible; }
+  .signs-intro { display: none; }
+  .signs-page main { padding: 0; max-width: none; }
+  .signs { grid-template-columns: 1fr 1fr; gap: 8mm; }
+  .wall-sign { border-width: 3mm; padding: 6mm; }
+  .ws-qr { width: 62mm; }
+  .wall-sign, .ws-top { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
